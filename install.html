@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6f54">
+<title>Install the Yogeshwar CHS app</title>
+<link rel="icon" href="icon-192.png">
+<meta property="og:title" content="Yogeshwar CHS Thane – society app">
+<meta property="og:description" content="Notices, maintenance, payments and chat for Yogeshwar CHS members. Tap to install.">
+<meta property="og:image" content="https://omparab00.github.io/yogeshwar-chs/icon-512.png">
+<style>
+  :root{--brand:#1f6f54;--ink:#16201b;--muted:#5f6a63;--bg:#f3f5f2;--line:#e3e7e2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+  main{max-width:520px;margin:0 auto;padding:28px 18px 40px}
+  .logo{width:72px;height:72px;border-radius:20px;display:block}
+  h1{font-size:26px;line-height:1.2;margin:16px 0 6px}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .langs{display:flex;gap:8px;margin:0 0 18px}
+  .langs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+  .langs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .card{background:#fff;border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(15,25,20,.05),0 6px 18px rgba(15,25,20,.06)}
+  .card.mine{outline:2px solid var(--brand)}
+  h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  ol{margin:0 0 14px;padding-left:22px}
+  li{margin:4px 0}
+  .btn{display:block;text-align:center;background:var(--brand);color:#fff;text-decoration:none;font-weight:650;padding:14px;border-radius:14px}
+  .btn.ghost{background:#e4f1eb;color:var(--brand);margin-top:10px}
+  .note{font-size:14px;color:var(--muted);margin:10px 0 0}
+  .tag{font-size:12px;font-weight:650;background:#e4f1eb;color:var(--brand);border-radius:999px;padding:2px 8px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon-192.png" alt="">
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="langs">
+    <button type="button" data-l="en">English</button>
+    <button type="button" data-l="hi">हिंदी</button>
+    <button type="button" data-l="mr">मराठी</button>
+  </div>
+
+  <section class="card" id="android">
+    <h2>🤖 Android <span class="tag" data-t="yours" hidden></span></h2>
+    <ol>
+      <li data-t="a1"></li>
+      <li data-t="a2"></li>
+      <li data-t="a3"></li>
+      <li data-t="a4"></li>
+    </ol>
+    <a class="btn" href="society-app.apk" download data-t="abtn"></a>
+    <p class="note" data-t="anote"></p>
+  </section>
+
+  <section class="card" id="iphone">
+    <h2>🍎 iPhone <span class="tag" data-t="yours" hidden></span></h2>
+    <ol>
+      <li data-t="i1"></li>
+      <li data-t="i2"></li>
+      <li data-t="i3"></li>
+      <li data-t="i4"></li>
+    </ol>
+    <a class="btn" href="./" data-t="ibtn"></a>
+  </section>
+
+  <section class="card">
+    <h2 data-t="loginh"></h2>
+    <ol>
+      <li data-t="l1"></li>
+      <li data-t="l2"></li>
+      <li data-t="l3"></li>
+    </ol>
+    <p class="note" data-t="lnote"></p>
+  </section>
+</main>
+<script>
+const TX = {
+  en: {
+    title: 'Yogeshwar CHS Thane app', lead: 'Notices, maintenance payments, complaints and society chat, on your phone.', yours: 'Your phone',
+    a1: 'Tap “Download the Android app” below.', a2: 'Open the downloaded file (society-app.apk).',
+    a3: 'If your phone asks, allow “Install unknown apps” for Chrome or WhatsApp, then tap Install.',
+    a4: 'Open Yogeshwar CHS from your home screen.', abtn: 'Download the Android app',
+    anote: 'After this, the app updates itself. You will see an “Update ready” message when there is something new.',
+    i1: 'Open this page in Safari (not inside WhatsApp).', i2: 'Tap “Open the app” below.',
+    i3: 'Tap the Share button (square with an arrow), then “Add to Home Screen”, then Add.',
+    i4: 'Open Yogeshwar CHS from your home screen.', ibtn: 'Open the app',
+    loginh: 'Logging in', l1: 'Choose your wing and flat number and tap “Request login link”.',
+    l2: 'A committee member sends a login link to your flat’s registered WhatsApp number.',
+    l3: 'Android: tap the link. iPhone: press and hold the link, tap Copy, and paste it in the app.',
+    lnote: 'You stay logged in. You can switch the app to English, हिंदी or मराठी from the login screen or More → Language.'
+  },
+  hi: {
+    title: 'योगेश्वर CHS ठाणे ऐप', lead: 'सूचनाएँ, मेंटेनेंस भुगतान, शिकायतें और सोसाइटी चैट, आपके फ़ोन पर।', yours: 'आपका फ़ोन',
+    a1: 'नीचे “Android ऐप डाउनलोड करें” दबाएँ।', a2: 'डाउनलोड हुई फ़ाइल (society-app.apk) खोलें।',
+    a3: 'अगर फ़ोन पूछे, तो Chrome या WhatsApp के लिए “अनजान ऐप इंस्टॉल करें” की अनुमति दें, फिर Install दबाएँ।',
+    a4: 'होम स्क्रीन से Yogeshwar CHS खोलें।', abtn: 'Android ऐप डाउनलोड करें',
+    anote: 'इसके बाद ऐप अपने-आप अपडेट होता है। कुछ नया होने पर “अपडेट तैयार है” संदेश दिखेगा।',
+    i1: 'यह पेज Safari में खोलें (WhatsApp के अंदर नहीं)।', i2: 'नीचे “ऐप खोलें” दबाएँ।',
+    i3: 'Share बटन (तीर वाला चौकोर) दबाएँ, फिर “Add to Home Screen”, फिर Add।',
+    i4: 'होम स्क्रीन से Yogeshwar CHS खोलें।', ibtn: 'ऐप खोलें',
+    loginh: 'लॉग इन कैसे करें', l1: 'अपनी विंग और फ़्लैट नंबर चुनें और “लॉगिन लिंक माँगें” दबाएँ।',
+    l2: 'कमेटी सदस्य आपके फ़्लैट के रजिस्टर्ड WhatsApp नंबर पर लॉगिन लिंक भेजेंगे।',
+    l3: 'Android: लिंक दबाएँ। iPhone: लिंक को दबाकर रखें, Copy दबाएँ और ऐप में पेस्ट करें।',
+    lnote: 'आप लॉग इन रहेंगे। लॉगिन स्क्रीन या और → भाषा से ऐप को English, हिंदी या मराठी में बदल सकते हैं।'
+  },
+  mr: {
+    title: 'योगेश्वर CHS ठाणे ॲप', lead: 'सूचना, मेंटेनन्स भरणा, तक्रारी आणि सोसायटी चॅट, तुमच्या फोनवर.', yours: 'तुमचा फोन',
+    a1: 'खाली “Android ॲप डाउनलोड करा” दाबा.', a2: 'डाउनलोड झालेली फाइल (society-app.apk) उघडा.',
+    a3: 'फोनने विचारल्यास Chrome किंवा WhatsApp साठी “अज्ञात ॲप्स इन्स्टॉल करा” ला परवानगी द्या, मग Install दाबा.',
+    a4: 'होम स्क्रीनवरून Yogeshwar CHS उघडा.', abtn: 'Android ॲप डाउनलोड करा',
+    anote: 'यानंतर ॲप आपोआप अपडेट होते. काही नवीन आल्यावर “अपडेट तयार आहे” संदेश दिसेल.',
+    i1: 'हे पेज Safari मध्ये उघडा (WhatsApp च्या आत नाही).', i2: 'खाली “ॲप उघडा” दाबा.',
+    i3: 'Share बटण (बाण असलेला चौकोन) दाबा, मग “Add to Home Screen”, मग Add.',
+    i4: 'होम स्क्रीनवरून Yogeshwar CHS उघडा.', ibtn: 'ॲप उघडा',
+    loginh: 'लॉग इन कसे करायचे', l1: 'तुमची विंग आणि फ्लॅट नंबर निवडा आणि “लॉगिन लिंक मागवा” दाबा.',
+    l2: 'कमिटी सदस्य तुमच्या फ्लॅटच्या नोंदणीकृत WhatsApp नंबरवर लॉगिन लिंक पाठवतील.',
+    l3: 'Android: लिंक दाबा. iPhone: लिंक दाबून ठेवा, Copy दाबा आणि ॲपमध्ये पेस्ट करा.',
+    lnote: 'तुम्ही लॉग इन राहाल. लॉगिन स्क्रीन किंवा अधिक → भाषा येथून ॲप English, हिंदी किंवा मराठीमध्ये बदलता येते.'
+  }
+};
+function setLang(l) {
+  try { localStorage.setItem('sa_lang', l); } catch (e) {}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = TX[l][el.dataset.t]; });
+  document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+}
+document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+let saved = null; try { saved = localStorage.getItem('sa_lang'); } catch (e) {}
+setLang(TX[saved] ? saved : 'en');
+// Put the card for this phone first
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+const mine = isIOS ? 'iphone' : /Android/.test(ua) ? 'android' : null;
+if (mine) {
+  const card = document.getElementById(mine);
+  card.classList.add('mine'); card.querySelector('.tag').hidden = false;
+  card.parentNode.insertBefore(card, document.getElementById(mine === 'iphone' ? 'android' : 'iphone'));
+}
+</script>
+</body>
+</html>
