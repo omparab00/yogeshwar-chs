@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f54">
+<title>Society</title>
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#16201b;--muted:#68736c;--line:#e3e7e2;--brand:#1f6f54;--brand-ink:#fff;--soft:#e4f1eb;--warn:#b2462b;--warn-soft:#fcebe4;--ok:#1f7a48;--ok-soft:#e2f3e8;--amber:#9a6200;--amber-soft:#fbf0d9;--shadow:0 1px 2px rgba(15,25,20,.05),0 6px 18px rgba(15,25,20,.06);--r:18px;--nav:64px;--safe-b:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1411;--card:#171f1b;--ink:#e7eee9;--muted:#99a59e;--line:#26312b;--brand:#4cb88d;--brand-ink:#06281b;--soft:#1a3128;--warn:#f28d70;--warn-soft:#3b231c;--ok:#6fd49c;--ok-soft:#173025;--amber:#f2c467;--amber-soft:#3a2f16;--shadow:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:linear-gradient(135deg,#1f6f54,#2f8f6b);color:#fff}
+.who{display:flex;gap:12px;align-items:center;min-width:0}
+.avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:700}
+.who-t{min-width:0}
+.hello{font-weight:650;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc{font-size:12.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modebtn{font-size:12px;font-weight:650;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;white-space:nowrap}
+.modebtn:active{background:rgba(255,255,255,.3)}
+.ownerbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--amber-soft);color:var(--amber);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:13px;font-weight:600}
+.kv{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.kv .k{color:var(--muted);font-size:12.5px;width:96px;flex:0 0 96px}
+.kv .v{flex:1;min-width:0;font-weight:650;word-break:break-all}
+#nav button.dot .pillbg{position:relative}
+#nav button.dot .pillbg::after{content:'';position:absolute;top:3px;right:12px;width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--card)}
+.newcard{border-left:4px solid #e5484d}
+.item.room .prev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
+.item.room.unread h3{font-weight:800}
+.item.room .right{text-align:right;display:grid;justify-items:end;gap:6px}
+.udot{width:10px;height:10px;border-radius:50%;background:#e5484d;display:block}
+.circle.society{background:var(--brand);color:#fff}
+.circle.committee,.circle.help{background:var(--amber-soft);color:var(--amber)}
+.roomhead{display:flex;align-items:center;gap:8px;position:sticky;top:64px;z-index:4;background:var(--bg);padding:6px 0 10px;margin-top:-6px}
+.roomhead h2{font-size:18px;margin:0}
+.msgs{display:flex;flex-direction:column;gap:6px;padding-bottom:150px}
+.attachchip[hidden],.replybar[hidden]{display:none}
+.replybar{display:flex;align-items:center;gap:10px;background:var(--card);border-left:4px solid var(--brand);border-radius:12px;padding:6px 8px 6px 10px;margin-bottom:6px;box-shadow:var(--shadow);color:var(--brand)}
+.replybar .grow{min-width:0;color:var(--ink)}
+.replybar b,.quote b{display:block;font-size:12.5px;color:var(--brand)}
+.replybar span,.quote span{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.quote{display:block;width:100%;text-align:left;background:rgba(0,0,0,.06);border-left:3px solid var(--brand);border-radius:8px;padding:5px 8px;margin:2px 0 4px;color:inherit;max-width:100%}
+.msg.mine .quote{background:rgba(255,255,255,.16);border-left-color:#fff}
+.msg.mine .quote b{color:#fff}
+.fwd{display:flex;align-items:center;gap:4px;font-size:11.5px;font-style:italic;opacity:.7;margin-bottom:2px}
+.fwd svg{width:14px;height:14px}
+.msg{transition:transform .15s}
+.msg.flash{box-shadow:0 0 0 3px var(--amber)}
+.reacts{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 -2px}
+.react{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 7px;font-size:13px;color:var(--ink);display:inline-flex;gap:3px;align-items:center}
+.react.on{border-color:var(--brand);background:var(--soft)}
+.react span{font-size:11.5px;font-weight:700}
+.emojirow{display:flex;justify-content:space-around;background:var(--bg);border-radius:999px;padding:6px;margin-bottom:12px}
+.emoji{font-size:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.emoji.on{background:var(--soft)}
+.msg{max-width:82%;align-self:flex-start;background:var(--card);border-radius:16px 16px 16px 4px;padding:7px 11px 5px;box-shadow:var(--shadow)}
+.msg.mine{align-self:flex-end;background:var(--brand);color:var(--brand-ink);border-radius:16px 16px 4px 16px}
+.msg .who{font-size:12px;font-weight:700;color:var(--brand);margin-bottom:2px}
+.msg .txt{white-space:pre-wrap;word-wrap:break-word;font-size:15px;line-height:1.35}
+.msg .txt.gone{font-style:italic;opacity:.7}
+.msg .when{font-size:11px;opacity:.65;text-align:right;margin-top:2px}
+.composer{position:fixed;left:0;right:0;bottom:calc(var(--nav) + var(--safe-b) + 6px);z-index:5;max-width:720px;margin:0 auto;padding:8px 12px;background:var(--bg)}
+.composer .crow{display:flex;gap:8px;align-items:flex-end}
+.attachbtn{width:40px;height:44px;display:grid;place-items:center;color:var(--muted);flex:0 0 40px}
+.attachchip{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:6px 8px;margin-bottom:6px;box-shadow:var(--shadow)}
+.attachchip img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.attachchip .fn{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg .photo{margin:2px -5px 4px;border-radius:12px;overflow:hidden;min-height:60px;min-width:160px;display:grid;place-items:center;background:rgba(0,0,0,.06);cursor:pointer}
+.msg .photo img{display:block;max-width:100%;max-height:320px;width:auto}
+.filetile{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:rgba(0,0,0,.06);border-radius:10px;padding:8px 10px;margin:2px 0 4px;color:inherit}
+.msg.mine .filetile,.msg.mine .photo{background:rgba(255,255,255,.18)}
+.filetile .fn{flex:1;min-width:0;font-weight:650;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filetile .fs{font-size:11.5px;opacity:.75}
+.composer textarea{flex:1;resize:none;margin:0;border-radius:20px;padding:10px 14px;font-size:15px;max-height:120px}
+.sendbtn{width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;flex:0 0 44px}
+.duecard{border-left:4px solid var(--amber)}
+.duelines{margin:8px 0 4px}
+.duelines .kv .k{flex:1;width:auto;min-width:0;color:var(--ink);font-weight:600}
+.duelines .kv .v{flex:0 0 auto;text-align:right;font-weight:700}
+.duelines small{color:var(--muted);font-weight:500}
+.duelines small.over{color:var(--warn);font-weight:650}
+.chip.pick{border:0;padding:8px 14px;font-size:13.5px;cursor:pointer}
+.chip.pick.on{background:var(--brand);color:#fff}
+.duecard.over{border-left-color:var(--warn);background:var(--warn-soft)}
+.duebig{text-align:center;padding:10px 0 4px}
+.duebig .amount{font-size:30px}
+.duebig .dueline{font-weight:650;color:var(--amber);margin:8px 0 0}
+.duebig.over .dueline{color:var(--warn)}
+.item.fc{gap:8px;padding:8px 10px}
+.item.fc input,.item.fc select{margin:0;padding:9px 10px;font-size:15px}
+.item.fc input:first-child{width:74px;flex:0 0 74px}
+.item.fc select{width:84px;flex:0 0 84px}
+.item.fc input[type=number]{flex:1;min-width:0}
+.item.fc .rs{color:var(--muted)}
+.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.appbtn{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:650}
+.appdot{width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;background:var(--brand);color:var(--brand-ink);font-weight:700}
+.copy{font-size:12.5px;font-weight:650;color:var(--brand);padding:6px 10px;border-radius:10px;background:var(--soft)}
+.iconbtn{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;color:inherit}
+.iconbtn:active{background:rgba(127,127,127,.18)}
+main{max-width:720px;margin:0 auto;padding:16px 16px calc(var(--nav) + 96px + var(--safe-b))}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--safe-b))}
+.bottom button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;font-size:11.5px;color:var(--muted)}
+.bottom .pillbg{padding:4px 18px;border-radius:999px;display:grid;place-items:center;transition:background .15s}
+.bottom button.on{color:var(--brand);font-weight:650}
+.bottom button.on .pillbg{background:var(--soft)}
+.page-h{margin:4px 2px 14px}
+.page-h h1{font-size:24px;margin:0;letter-spacing:-.01em}
+.page-h p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}
+.sec h2{font-size:15px;margin:0}
+.sec button{color:var(--brand);font-weight:600;font-size:13.5px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:14px 16px;margin:0 0 10px}
+.card h3{font-size:15.5px;margin:0 0 3px}
+.meta{color:var(--muted);font-size:12.5px;margin:0}
+.body{white-space:pre-wrap;word-break:break-word;margin:8px 0 0}
+.note{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px}
+.note .body{margin-top:4px}
+.row{display:flex;gap:12px;align-items:center}
+.grow{flex:1;min-width:0}
+.right{text-align:right}
+.chip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--brand);white-space:nowrap}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.amber{background:var(--amber-soft);color:var(--amber)}
+.hero{border-radius:22px;padding:20px;color:#fff;background:linear-gradient(135deg,#1f6f54 0%,#2f8f6b 60%,#47a37e 100%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero .k{font-size:13px;opacity:.85}.hero .t{font-size:22px;font-weight:700;margin:2px 0}.hero .s{font-size:13px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;padding:12px;text-align:left;min-width:0}
+.stat .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--brand);margin-bottom:8px}
+.stat.warn .ic{background:var(--warn-soft);color:var(--warn)}
+.stat b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:11.5px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;padding:4px 2px}
+.quick .ic{width:52px;height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--brand)}
+.datebox{width:52px;flex:0 0 52px;border-radius:14px;background:var(--soft);color:var(--brand);text-align:center;padding:6px 0}
+.datebox b{display:block;font-size:20px;line-height:1.1}.datebox span{font-size:11px;text-transform:uppercase;font-weight:650}
+.circle{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brand);font-weight:700}
+.callbtn{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--brand-ink);text-decoration:none}
+.amount{font-size:19px;font-weight:700}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:12px;font-weight:650;background:var(--brand);color:var(--brand-ink)}
+a.btn{text-decoration:none}
+.btn svg.i{width:18px;height:18px}
+.btn.ghost{background:var(--soft);color:var(--brand)}
+.btn.danger{background:var(--warn-soft);color:var(--warn)}
+.btn.block{width:100%;padding:14px;margin-top:4px}
+.btn:disabled{opacity:.55}
+.fab{position:fixed;right:18px;bottom:calc(var(--nav) + 18px + var(--safe-b));z-index:6;width:58px;height:58px;border-radius:18px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;box-shadow:0 8px 20px rgba(20,80,60,.35)}
+.fab svg.i{width:26px;height:26px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:10px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 16px;width:100%;text-align:left;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+button.item:active,.item .tap:active{background:var(--soft)}
+.item .tap{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left}
+.item h3{font-size:15.5px;margin:0 0 2px}
+.chev{color:var(--muted)}
+.item .iconbtn{color:var(--muted)}
+.seg{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.seg button{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:12px;color:var(--muted)}
+.search input{border:0;background:none;margin:0;padding:12px 0;outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two label.f{margin-bottom:12px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 12px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:-1px}
+label.check{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink);margin:0 0 14px}
+label.check input{width:20px;height:20px;margin:0;accent-color:var(--brand)}
+input[readonly]{opacity:.7}
+summary{cursor:pointer;color:var(--brand);font-weight:600;padding:10px 2px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
+.empty .ic{width:56px;height:56px;border-radius:18px;margin:0 auto 10px;display:grid;place-items:center;background:var(--soft);color:var(--brand)}
+.skel{height:84px;border-radius:var(--r);margin-bottom:10px;background:linear-gradient(90deg,var(--card) 0%,var(--line) 50%,var(--card) 100%);background-size:200% 100%;animation:sk 1.2s infinite linear}
+@keyframes sk{to{background-position:-200% 0}}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 18px calc(18px + var(--safe-b));animation:up .2s ease-out}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 10px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.sheet-h h2{margin:0;font-size:18px}
+.sheet.viewer{background:#000;color:#fff;text-align:center}
+.sheet.viewer img{max-width:100%;max-height:78vh;border-radius:12px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}@keyframes fade{from{opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 26px + var(--safe-b));transform:translateX(-50%) translateY(10px);background:#1d2622;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;width:max-content;max-width:90%;z-index:30;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:32px 22px;max-width:440px;margin:0 auto}
+.auth .logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#1f6f54,#47a37e);display:grid;place-items:center;color:#fff;margin-bottom:18px}
+.auth .logo svg.i{width:38px;height:38px}
+.auth h1{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+.auth .lead{color:var(--muted);margin:0 0 24px}
+.auth .card{padding:20px}
+.linkbtn{color:var(--brand);font-weight:600;padding:12px 0;display:block;margin:4px auto 0}
+.log{font-size:12.5px;color:var(--muted);padding:9px 16px;border-bottom:1px solid var(--line);word-break:break-word}
+.log:last-child{border-bottom:0}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yogeshwar CHS">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+</head>
+<body>
+<div id="shell" hidden>
+  <header class="top">
+    <div class="who"><div class="avatar" id="avatar"></div><div class="who-t"><div class="hello" id="hello"></div><div class="soc" id="soc"></div></div></div>
+    <div class="row" style="gap:6px"><button class="modebtn" id="modeBtn" type="button" hidden></button><button class="iconbtn" id="refreshBtn" type="button" aria-label="Refresh"></button></div>
+  </header>
+  <main id="main"></main>
+  <nav class="bottom" id="nav"></nav>
+</div>
+<div id="screen"></div>
+<div id="sheetRoot"></div>
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+/*
+ * One UI for both the web link (runs inside Google Apps Script) and the Android app
+ * (talks to the same Apps Script backend over HTTPS).
+ * Security: all user data goes into the page with textContent, never innerHTML.
+ */
+const S = { token: null, me: null, enums: {}, society: 'Society', tab: 'home', duesMonth: '', cFilter: 'Active', pay: null };
+const IN_GAS = typeof google !== 'undefined' && !!(google.script && google.script.run);
+/** The society's web app link, built into the Android app so members don't have to paste it. */
+const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbzxdtDNZRSf0OgAcD5T5cb4raVohfwIPxbO3fKjY5dNmyMsYKGJJmC0QMnHtpYyRlp_OQ/exec';
+const IS_APP = !IN_GAS && typeof window.AndroidBridge !== 'undefined';
+/** Bumped on every release; the Android app updates its screens when the server's number differs. */
+const UI_BUILD = '18';
+const API_RE = /^https:\/\/script\.google\.com\/(macros|a\/macros\/[^\/\s]+)\/s\/[A-Za-z0-9_-]+\/exec$/;
+const OK_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+const STAFF = ['admin', 'committee', 'treasurer'];
+const FINANCE = ['admin', 'treasurer'];
+const isStaff = () => !!S.me && STAFF.includes(S.me.role);
+const isAdmin = () => !!S.me && S.me.role === 'admin';
+const isFinance = () => !!S.me && FINANCE.includes(S.me.role);
+const roleName = r => ({ admin: 'Admin', committee: 'Committee', treasurer: 'Treasurer', resident: 'Owner' })[r] || cap(r);
+const $ = id => document.getElementById(id);
+
+const store = {
+  area() { return localStorage; },
+  get(k) { try { return this.area().getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { v == null ? this.area().removeItem(k) : this.area().setItem(k, v); } catch (e) {} }
+};
+S.token = store.get('sa_t');
+S.viewAs = store.get('sa_view') === 'owner' ? 'owner' : 'role';   // committee/treasurer/admin can view as an owner
+
+/** A random key that stays on this phone (in this app or browser). Login links only work where it exists. */
+function deviceId() {
+  let d = store.get('sa_dev');
+  if (!d || !/^[a-f0-9]{64}$/.test(d)) {
+    const b = new Uint8Array(32); crypto.getRandomValues(b);
+    d = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+    store.set('sa_dev', d);
+  }
+  return d;
+}
+
+/* ---------- Icons (simple line icons) ---------- */
+const ICONS = {
+  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  bell: 'M6 9a6 6 0 1 1 12 0c0 6 3 8 3 8H3s3-2 3-8M10 21h4',
+  clipboard: 'M9 3h6v4H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4',
+  chat: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
+  send: 'M4 12 20 4l-6 16-3-7z',
+  clip: 'M20 11.5 12.4 19a5 5 0 0 1-7.1-7.1l8-8a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3',
+  download: 'M12 3v12M7 10l5 5 5-5M5 20h14',
+  wallet: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M16 13.5h2',
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  calendar: 'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',
+  phone: 'M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2',
+  file: 'M6 2h8l6 6v14H6zM14 2v6h6M9 13h6M9 17h6',
+  users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-5-6.7',
+  shield: 'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM9 12l2 2 4-4',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',
+  back: 'M15 5l-7 7 7 7',
+  logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+  plus: 'M12 5v14M5 12h14',
+  x: 'M6 6l12 12M18 6 6 18',
+  reply: 'M9 7 4 12l5 5M4 12h11a5 5 0 0 1 5 5v2',
+  copy: 'M8 8h12v12H8zM4 16V4h12',
+  forward: 'M15 7l5 5-5 5M20 12H9a5 5 0 0 0-5 5v2',
+  pencil: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-5-5',
+  image: 'M4 4h16v16H4zM4 16l5-5 5 5M14 14l2-2 4 4M15 8.5h.01',
+  refresh: 'M20 12a8 8 0 1 1-2.3-5.7L20 8.6M20 3.5v5h-5',
+  chevron: 'M9 6l6 6-6 6',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
+  link: 'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
+  wifi: 'M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01'
+};
+function icon(name) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', ICONS[name] || ''); s.appendChild(p);
+  return s;
+}
+$('refreshBtn').appendChild(icon('refresh'));
+
+/* ---------- DOM helper ---------- */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat(Infinity).forEach(c => {
+    if (c == null || c === false || c === '') return;
+    el.appendChild(c instanceof Node ? c : document.createTextNode(String(c)));
+  });
+  return el;
+}
+
+/* ---------- Messages ---------- */
+function msg(e) {
+  const m = String((e && e.message) || e || '');
+  if (m.startsWith('INVALID:')) return m.slice(8);
+  return ({
+    AUTH: 'Please log in again.',
+    FORBIDDEN: "You don't have permission to do that.",
+    NOT_FOUND: 'That item no longer exists.',
+    BAD_ACTION: 'Unknown request.',
+    NET: "Can't reach the society server. Check your internet, or ask your admin if the app link changed.",
+    NO_LINK: 'The society app link is missing.'
+  })[m] || 'Something went wrong. Please try again.';
+}
+let toastTimer;
+function toast(t) {
+  const el = $('toast'); el.textContent = t; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+}
+
+/* ---------- Server calls ---------- */
+function run(fn, ...args) {
+  if (IN_GAS) {
+    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
+  }
+  const url = store.get('sa_api');
+  if (!url) return Promise.reject(new Error('NO_LINK'));
+  return fetch(url, {
+    method: 'POST', redirect: 'follow', credentials: 'omit',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn, args })
+  })
+    .catch(() => { throw new Error('NET'); })
+    .then(r => { if (!r.ok) throw new Error('NET'); return r.json().catch(() => { throw new Error('NET'); }); })
+    .then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'SERVER'); return j.result; });
+}
+
+/** Data fetched ahead of time (after home loads), used once if still fresh. */
+const PREFETCH = {};
+function prefetch(action, payload) {
+  const p = Object.assign({}, payload || {});
+  if (S.viewAs === 'owner') p.asOwner = true;
+  const key = action + '|' + JSON.stringify(p);
+  if (PREFETCH[key] && Date.now() - PREFETCH[key].t < 30000) return;
+  const promise = run('api', S.token, action, p);
+  promise.catch(() => {});
+  PREFETCH[key] = { t: Date.now(), promise };
+}
+async function call(action, payload) {
+  const p = Object.assign({}, payload || {});
+  if (S.viewAs === 'owner') p.asOwner = true;      // server only ever lowers permissions for this
+  const key = action + '|' + JSON.stringify(p);
+  const pre = PREFETCH[key];
+  delete PREFETCH[key];
+  const r = await (pre && Date.now() - pre.t < 30000 ? pre.promise.catch(() => run('api', S.token, action, p)) : run('api', S.token, action, p));
+  if (r && r.ok) return r.data;
+  const err = (r && r.error) || 'SERVER';
+  if (err === 'AUTH') { endSession(); showLogin('Your session ended. Please log in again.'); }
+  throw new Error(err);
+}
+
+function saveToken(t) { S.token = t; store.set('sa_t', t); }
+function endSession() {
+  saveToken(null); S.me = null; closeSheet(); $('shell').hidden = true;
+  store.set('sa_home', null); clearViewCache();
+  try { if (window.AndroidBridge && AndroidBridge.clearSession) AndroidBridge.clearSession(); } catch (e) {}
+}
+
+/* ---------- New-notice dot and Android notifications ---------- */
+function updateChatDot() {
+  const b = document.querySelector('#nav button[data-tab="chat"]');
+  if (b) b.classList.toggle('dot', !!S.chatLatest && S.chatLatest > (store.get('sa_cseen') || ''));
+}
+function updateNoticeDot() {
+  const seen = store.get('sa_nseen') || '';
+  const b = document.querySelector('#nav button[data-tab="notices"]');
+  if (b) b.classList.toggle('dot', !!S.noticeLatest && S.noticeLatest > seen);
+}
+function noticesSeen(latest) {
+  if (latest && latest > (store.get('sa_nseen') || '')) store.set('sa_nseen', latest);
+  updateNoticeDot();
+}
+/** Tells the Android app who is logged in, so it can check for notices in the background. */
+function syncAndroid() {
+  try {
+    if (window.AndroidBridge && AndroidBridge.setSession && S.token && store.get('sa_api')) {
+      AndroidBridge.setSession(store.get('sa_api'), S.token, S.noticeLatest || '');
+    }
+  } catch (e) {}
+}
+async function checkUpdates() {
+  if (!S.token || !S.me || document.hidden) return;
+  try {
+    const r = await call('updates', { chatSince: S.chatLatest || '' });
+    S.noticeLatest = r.latest; S.chatLatest = r.chatLatest || S.chatLatest; updateNoticeDot(); updateChatDot();
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', checkUpdates);
+setInterval(checkUpdates, 5 * 60 * 1000);
+
+/* ---------- Bottom sheets ---------- */
+let sheetEl = null;
+function openSheet(title, content, viewer) {
+  closeSheet();
+  const panel = h('div', { class: 'sheet' + (viewer ? ' viewer' : '') },
+    !viewer && h('div', { class: 'grab' }),
+    h('div', { class: 'sheet-h' }, h('h2', null, title),
+      h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Close', onclick: closeSheet }, icon('x'))),
+    content);
+  const ov = h('div', { class: 'overlay' }, panel);
+  ov.addEventListener('click', e => { if (e.target === ov) closeSheet(); });
+  $('sheetRoot').appendChild(ov);
+  sheetEl = ov;
+}
+function closeSheet() { if (sheetEl) { sheetEl.remove(); sheetEl = null; } }
+
+function confirmSheet(title, okText) {
+  return new Promise(res => {
+    const fin = v => { closeSheet(); res(v); };
+    openSheet(title, h('div', { class: 'actions' },
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => fin(false) }, 'Cancel'),
+      h('button', { type: 'button', class: 'btn danger', onclick: () => fin(true) }, okText || 'Delete')));
+  });
+}
+
+/* ---------- Forms ---------- */
+function readFile(file) {
+  return new Promise((res, rej) => {
+    if (!OK_TYPES.includes(file.type)) return rej(new Error('INVALID:Only JPG, PNG, WEBP or PDF files are allowed.'));
+    if (file.size > 5 * 1024 * 1024) return rej(new Error('INVALID:File must be under 5 MB.'));
+    const r = new FileReader();
+    r.onload = () => res({ name: file.name, mime: file.type, data: String(r.result).split(',')[1] });
+    r.onerror = () => rej(new Error('INVALID:Could not read the file.'));
+    r.readAsDataURL(file);
+  });
+}
+
+function form(fields, submitText, onSubmit) {
+  const f = h('form');
+  fields.forEach(fd => {
+    let input;
+    if (fd.type === 'select') {
+      input = h('select', { name: fd.name }, fd.options.map(o => h('option', { value: o, selected: o === fd.value }, o)));
+    } else if (fd.type === 'textarea') {
+      input = h('textarea', { name: fd.name, rows: 4, maxlength: fd.max || 3000, required: fd.required });
+      input.value = fd.value || '';
+    } else if (fd.type === 'checkbox') {
+      input = h('input', { type: 'checkbox', name: fd.name, checked: fd.value === 'yes' });
+    } else if (fd.type === 'file') {
+      input = h('input', { type: 'file', name: fd.name, accept: fd.accept || OK_TYPES.join(','), required: fd.required });
+    } else {
+      input = h('input', { type: fd.type || 'text', name: fd.name, required: fd.required, maxlength: fd.max || 300,
+                           readonly: fd.readonly, min: fd.min, inputmode: fd.inputmode, placeholder: fd.placeholder });
+      input.value = fd.value || '';
+    }
+    f.appendChild(fd.type === 'checkbox'
+      ? h('label', { class: 'check' }, input, fd.label)
+      : h('label', { class: 'f' }, fd.label, input));
+  });
+  const b = h('button', { type: 'submit', class: 'btn block' }, submitText);
+  f.appendChild(b);
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); b.disabled = true;
+    try {
+      const v = {};
+      for (const fd of fields) {
+        const el = f.elements[fd.name];
+        if (fd.type === 'checkbox') v[fd.name] = el.checked ? 'yes' : 'no';
+        else if (fd.type === 'file') v[fd.name] = el.files[0] ? await readFile(el.files[0]) : null;
+        else v[fd.name] = el.value;
+      }
+      await onSubmit(v);
+    } catch (err) { if (err.message !== 'AUTH') toast(msg(err)); }
+    finally { b.disabled = false; }
+  });
+  return f;
+}
+
+const formSheet = (title, fields, submitText, fn) =>
+  openSheet(title, form(fields, submitText, async v => { await fn(v); closeSheet(); }));
+
+async function act(action, payload, okText) {
+  await call(action, payload);
+  toast(okText || 'Saved');
+  refresh();
+}
+
+function delBtn(action, id, what, iconOnly) {
+  const go = async () => {
+    if (!(await confirmSheet('Delete this ' + what + '?'))) return;
+    try { await act(action, { id }, 'Deleted'); } catch (e) { if (e.message !== 'AUTH') toast(msg(e)); }
+  };
+  return iconOnly
+    ? h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Delete', onclick: go }, icon('trash'))
+    : h('button', { type: 'button', class: 'btn danger', onclick: go }, icon('trash'), 'Delete');
+}
+
+function b64Blob(f) {
+  const bin = atob(f.data); const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: f.mime });
+}
+
+async function openFile(action, id) {
+  toast('Opening…');
+  try {
+    const f = await call(action, { id });
+    if (f.mime.startsWith('image/')) {
+      const url = URL.createObjectURL(b64Blob(f));
+      openSheet('Photo', h('img', { src: url, alt: 'Attachment' }), true);
+    } else if (IS_APP) {
+      window.AndroidBridge.saveFile(f.name, f.mime, f.data);
+    } else {
+      const url = URL.createObjectURL(b64Blob(f));
+      const a = h('a', { href: url, download: f.name, target: '_blank' });
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+  } catch (e) { if (e.message !== 'AUTH') toast(msg(e)); }
+}
+
+/* ---------- Chat ---------- */
+const CHAT_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'application/msword', 'application/vnd.ms-excel'];
+const EXT_TYPES = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
+  docx: CHAT_TYPES[4], xlsx: CHAT_TYPES[5], pptx: CHAT_TYPES[6], doc: 'application/msword', xls: 'application/vnd.ms-excel' };
+const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+
+/** Reads a file for chat. Photos are shrunk to about 1600 px so they send quickly. */
+async function chatReadFile(file) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  const mime = CHAT_TYPES.includes(file.type) ? file.type : EXT_TYPES[ext];
+  if (!mime) throw new Error('INVALID:You can share photos, PDF, Word, Excel or PowerPoint files.');
+  if (mime.startsWith('image/') && file.size > 400 * 1024) {
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      const data = c.toDataURL('image/jpeg', 0.82).split(',')[1];
+      return { name: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', data, size: Math.round(data.length * 0.75) };
+    } catch (e) { /* fall back to the original */ }
+  }
+  if (file.size > 5 * 1024 * 1024) throw new Error('INVALID:File must be under 5 MB.');
+  const data = await new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(',')[1]);
+    r.onerror = () => rej(new Error('INVALID:Could not read the file.'));
+    r.readAsDataURL(file);
+  });
+  return { name: file.name, mime, data, size: file.size };
+}
+const chatImgCache = {};
+async function chatImage(id) {
+  if (!chatImgCache[id]) chatImgCache[id] = call('chat.file', { id }).then(f => URL.createObjectURL(b64Blob(f)));
+  return chatImgCache[id];
+}
+let chatTimer = null;
+function stopChatPoll() { if (chatTimer) { clearInterval(chatTimer); chatTimer = null; } }
+function chatTime(t) {
+  const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/.exec(t || '');
+  if (!m) return '';
+  return (m[1] === todayLocal() ? '' : fmtD(m[1]).replace(/ \d{4}$/, '') + ', ') + fmtTime(m[2]);
+}
+const seenKey = room => 'sa_cr_' + room;
+function openRoom(r) { S.chatRoom = r; render('chatroom'); }
+async function newPrivateChat() {
+  let people = [];
+  try { people = await call('chat.people'); } catch (e) { if (e.message !== 'AUTH') toast(msg(e)); return; }
+  const q = h('input', { type: 'search', placeholder: 'Search name or flat' });
+  const box = h('div', { class: 'list' });
+  const draw = () => {
+    const s = q.value.trim().toLowerCase();
+    box.replaceChildren(...people.filter(p => !s || (p.name + ' ' + p.flat).toLowerCase().includes(s)).map(p =>
+      h('button', { type: 'button', class: 'item', onclick: () => {
+        closeSheet();
+        openRoom({ room: 'dm:' + [S.me.flat, p.flat].sort().join('|'), title: p.name + ' · ' + p.flat, sub: 'Private chat', toFlat: p.flat });
+      } }, h('div', { class: 'circle' }, initials(p.name)), h('div', { class: 'grow' }, h('h3', null, p.name), h('p', { class: 'meta' }, 'Flat ' + p.flat)))));
+  };
+  q.addEventListener('input', draw); draw();
+  openSheet('New private chat', h('div', null, h('div', { class: 'search' }, icon('search'), q), box));
+}
+const CHAT_EMOJI = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+const chatMs = t => new Date(String(t).replace(' ', 'T') + '+05:30').getTime();
+const msgPreview = m => m.text || (m.file ? (m.file.mime.startsWith('image/') ? '📷 Photo' : '📎 ' + m.file.name) : '');
+
+/** One chat bubble. ctx = { room, reply(m), update(m), jump(id), added(m) } */
+function bubble(m, ctx) {
+  const room = ctx.room;
+  const showWho = !m.mine && !room.startsWith('dm:');
+  const staffTag = m.fromRole && m.fromRole !== 'resident' ? ' · ' + roleName(m.fromRole) : '';
+  const b = h('div', { class: 'msg' + (m.mine ? ' mine' : ''), id: 'm-' + m.id },
+    showWho && h('div', { class: 'who' }, m.fromName + (m.fromFlat ? ' · ' + m.fromFlat : '') + staffTag),
+    m.forwarded && h('div', { class: 'fwd' }, icon('forward'), 'Forwarded'),
+    m.reply && h('button', { type: 'button', class: 'quote', onclick: e => { e.stopPropagation(); ctx.jump(m.reply.id); } },
+      h('b', null, m.reply.name), h('span', null, m.reply.text)),
+    m.file && (m.file.mime.startsWith('image/')
+      ? h('div', { class: 'photo', onclick: e => { e.stopPropagation(); openFile('chat.file', m.id); } }, h('span', { class: 'meta' }, 'Loading photo…'))
+      : h('button', { type: 'button', class: 'filetile', onclick: e => { e.stopPropagation(); openFile('chat.file', m.id); } },
+          icon('file'), h('span', { class: 'fn' }, m.file.name), h('span', { class: 'fs' }, fmtSize(m.file.size)))),
+    (m.deleted || m.text) && h('div', { class: 'txt' + (m.deleted ? ' gone' : '') }, m.deleted ? 'Message deleted' : m.text),
+    h('div', { class: 'when' }, (m.edited ? 'edited · ' : '') + chatTime(m.time)),
+    m.reactions && m.reactions.length && h('div', { class: 'reacts' }, m.reactions.map(r =>
+      h('button', { type: 'button', class: 'react' + (r.mine ? ' on' : ''), onclick: e => { e.stopPropagation(); chatReact(m, r.e, ctx); } },
+        r.e, r.n > 1 && h('span', null, String(r.n))))));
+  const ph = b.querySelector('.photo');
+  if (ph) chatImage(m.id).then(url => ph.replaceChildren(h('img', { src: url, alt: m.file.name }))).catch(() => ph.replaceChildren(h('span', { class: 'meta' }, '📷 Tap to open photo')));
+  if (!m.deleted) {
+    b.addEventListener('click', () => msgMenu(m, ctx));
+    b.addEventListener('contextmenu', e => { e.preventDefault(); msgMenu(m, ctx); });
+    // Swipe right to reply, like WhatsApp
+    let x0 = null, y0 = 0, dx = 0;
+    b.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; }, { passive: true });
+    b.addEventListener('touchmove', e => {
+      if (x0 === null) return;
+      dx = e.touches[0].clientX - x0;
+      if (Math.abs(e.touches[0].clientY - y0) > 30) { x0 = null; b.style.transform = ''; return; }
+      if (dx > 0) b.style.transform = 'translateX(' + Math.min(dx, 80) + 'px)';
+    }, { passive: true });
+    b.addEventListener('touchend', () => { b.style.transform = ''; if (x0 !== null && dx > 60) ctx.reply(m); x0 = null; });
+  }
+  return b;
+}
+
+async function chatReact(m, emoji, ctx) {
+  try { ctx.update(await call('chat.react', { id: m.id, emoji })); }
+  catch (e) { if (e.message !== 'AUTH') toast(msg(e)); }
+}
+
+/** WhatsApp-style options for one message. */
+function msgMenu(m, ctx) {
+  const canEdit = m.mine && !m.deleted && Date.now() - chatMs(m.time) < 15 * 60000;
+  const canDel = (m.mine || isAdmin()) && !m.deleted;
+  const act = fn => () => { closeSheet(); fn(); };
+  openSheet('Message', h('div', null,
+    h('div', { class: 'emojirow' }, CHAT_EMOJI.map(e => h('button', { type: 'button', class: 'emoji' + ((m.reactions || []).some(r => r.e === e && r.mine) ? ' on' : ''),
+      'aria-label': 'React ' + e, onclick: act(() => chatReact(m, e, ctx)) }, e))),
+    h('div', { class: 'list' },
+      menuItem('reply', 'Reply', act(() => ctx.reply(m))),
+      m.text && menuItem('copy', 'Copy text', act(() => copyText(m.text))),
+      menuItem('forward', 'Forward', act(() => forwardMsg(m, ctx))),
+      canEdit && menuItem('pencil', 'Edit', act(() => formSheet('Edit message',
+        [{ name: 'text', label: 'Message', type: 'textarea', value: m.text, required: !m.file }], 'Save',
+        async v => ctx.update(await call('chat.edit', { id: m.id, text: v.text }))))),
+      canDel && menuItem('trash', m.mine ? 'Delete' : 'Delete (admin)', act(async () => {
+        if (!(await confirmSheet('Delete this message for everyone?', 'Delete'))) return;
+        try { await call('chat.delete', { id: m.id }); ctx.update(Object.assign({}, m, { deleted: true, text: '', file: null, reply: null, reactions: [] })); }
+        catch (e) { if (e.message !== 'AUTH') toast(msg(e)); }
+      })))));
+}
+
+async function forwardMsg(m, ctx) {
+  let rooms = [], people = [];
+  try { [rooms, people] = await Promise.all([call('chat.rooms'), S.me.flat ? call('chat.people') : []]); }
+  catch (e) { if (e.message !== 'AUTH') toast(msg(e)); return; }
+  const inRooms = new Set(rooms.filter(r => r.kind === 'dm').map(r => r.flat));
+  const go = async target => {
+    closeSheet();
+    try {
+      const sent = await call('chat.forward', Object.assign({ id: m.id }, target));
+      toast('Forwarded');
+      if (sent.room === ctx.room) ctx.added(sent);
+    } catch (e) { if (e.message !== 'AUTH') toast(msg(e)); }
+  };
+  openSheet('Forward to…', h('div', { class: 'list' },
+    rooms.map(r => h('button', { type: 'button', class: 'item', onclick: () => go({ room: r.room }) },
+      h('div', { class: 'circle ' + r.kind }, icon(r.kind === 'dm' ? 'user' : r.kind === 'society' ? 'users' : 'chat')),
+      h('div', { class: 'grow' }, h('h3', null, r.title)))),
+    people.filter(p => !inRooms.has(p.flat)).map(p => h('button', { type: 'button', class: 'item', onclick: () => go({ toFlat: p.flat }) },
+      h('div', { class: 'circle' }, initials(p.name)), h('div', { class: 'grow' }, h('h3', null, p.name), h('p', { class: 'meta' }, 'Flat ' + p.flat))))));
+}
+
+/* ---------- Formatting ---------- */
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const telHref = p => 'tel:' + String(p || '').replace(/[^0-9+]/g, '');
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+function parseD(s) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function fmtD(s) { const d = parseD(s); return d ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : s; }
+function fmtMonth(s) { const m = /^(\d{4})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) : s; }
+function fmtTime(t) { const m = /^(\d{2}):(\d{2})$/.exec(t || ''); if (!m) return t; const hr = +m[1]; return ((hr % 12) || 12) + ':' + m[2] + (hr < 12 ? ' am' : ' pm'); }
+function todayLocal() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function greeting() { const hr = new Date().getHours(); return hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'; }
+
+/* ---------- Building blocks ---------- */
+const pageHead = (title, sub) => h('div', { class: 'page-h' }, h('h1', null, title), sub && h('p', null, sub));
+const secHead = (title, linkText, onclick) => h('div', { class: 'sec' }, h('h2', null, title), linkText && h('button', { type: 'button', onclick }, linkText));
+const emptyState = (ic, text) => h('div', { class: 'empty' }, h('div', { class: 'ic' }, icon(ic)), text);
+const listOr = (arr, fn, emptyArgs) => arr.length ? arr.map(fn) : [emptyState(emptyArgs[0], emptyArgs[1])];
+const fab = (label, onclick) => h('button', { type: 'button', class: 'fab', 'aria-label': label, onclick }, icon('plus'));
+const stat = (ic, value, label, cls, onclick) => h('button', { type: 'button', class: 'stat ' + (cls || ''), onclick },
+  h('div', { class: 'ic' }, icon(ic)), h('b', null, value), h('span', null, label));
+const quick = (ic, label, onclick) => h('button', { type: 'button', onclick }, h('div', { class: 'ic' }, icon(ic)), label);
+const menuItem = (ic, label, onclick) => h('button', { type: 'button', class: 'item', onclick },
+  h('div', { class: 'circle' }, icon(ic)), h('div', { class: 'grow' }, label), h('span', { class: 'chev' }, icon('chevron')));
+const statusCls = s => s === 'Closed' ? 'ok' : s === 'Open' ? 'warn' : 'amber';
+const dueCls = s => s === 'Paid' ? 'ok' : s === 'Verifying' ? 'amber' : 'warn';
+
+/**
+ * Where UPI apps send the money: the society's UPI ID if it has one, otherwise its bank account
+ * in NPCI's account+IFSC form (accountNumber@IFSC.ifsc.npci).
+ */
+function payAddress() {
+  const p = S.pay;
+  if (!p) return '';
+  if (p.upiId) return p.upiId;
+  return p.bank ? p.bank.accountNumber + '@' + p.bank.ifsc + '.ifsc.npci' : '';
+}
+function upiQuery(amount, note) {
+  const enc = encodeURIComponent;
+  return 'pa=' + payAddress() + '&pn=' + enc(S.pay.upiName || (S.pay.bank && S.pay.bank.accountName) || S.society) +
+    (amount ? '&am=' + Number(amount).toFixed(2) : '') + '&cu=INR&tn=' + enc(String(note || 'Maintenance').slice(0, 50));
+}
+const UPI_APPS = [
+  { name: 'Google Pay', pkg: 'com.google.android.apps.nbu.paisa.user', ios: 'gpay://upi/pay?' },
+  { name: 'PhonePe',    pkg: 'com.phonepe.app',                        ios: 'phonepe://pay?' },
+  { name: 'Paytm',      pkg: 'net.one97.paytm',                        ios: 'paytmmp://pay?' },
+  { name: 'BHIM',       pkg: 'in.org.npci.upiapp',                     ios: 'upi://pay?' }
+];
+const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+function appLink(app, q) {
+  if (!app) return 'upi://pay?' + q;                                  // any UPI app (phone shows a chooser)
+  if (IS_IOS) return app.ios + q;
+  return 'intent://pay?' + q + '#Intent;scheme=upi;package=' + app.pkg + ';end';
+}
+
+const isTax = d => d.kind === 'Municipal tax';
+/** "December 2026 maintenance" or the municipal tax title. */
+const dueLabel = d => isTax(d) ? (d.title || 'Municipal tax') : fmtMonth(d.month) + ' maintenance';
+const dueNote = d => (isTax(d) ? 'Municipal tax' : 'Maintenance ' + fmtMonth(d.month)) + ' Flat ' + d.flat;
+
+/** Sheet with one button per UPI app, plus bank details as a fallback. */
+function payWith(d) {
+  if (!payAddress()) { toast('Payment details are not set up yet'); return; }
+  const amount = d ? d.amount : null;
+  const note = d ? (d.note || dueNote(d)) : 'Maintenance' + (S.me && S.me.flat ? ' Flat ' + S.me.flat : '');
+  const q = upiQuery(amount, note);
+  const p = S.pay;
+  openSheet(amount ? 'Pay ' + money(amount) : 'Pay maintenance', h('div', null,
+    h('p', { class: 'meta' }, 'Choose your app. It opens with the society account' + (amount ? ' and amount' : '') + ' filled in.'),
+    h('div', { class: 'apps' }, UPI_APPS.map(a => h('a', { class: 'appbtn', href: appLink(a, q), target: '_top' },
+      h('span', { class: 'appdot' }, a.name.charAt(0)), a.name))),
+    h('a', { class: 'btn ghost block', href: appLink(null, q), target: '_top', style: 'margin-top:10px' }, icon('wallet'), 'Other UPI app'),
+    h('div', { class: 'note' },
+      h('p', { class: 'meta', style: 'font-weight:650' }, 'If the app shows an error or blocks the payment'),
+      h('p', { class: 'meta' }, 'Use “Pay to bank account” in your app or your bank’s app (NEFT / IMPS) with these details:'),
+      p.bank && [kv('Account name', p.bank.accountName, true), kv('Account no.', p.bank.accountNumber, true), kv('IFSC', p.bank.ifsc, true)],
+      p.upiId && kv('UPI ID', p.upiId, true)),
+    h('p', { class: 'meta', style: 'margin-top:10px' }, 'After paying, come back and tap “I’ve paid”, then enter the reference number (UTR).')));
+}
+
+/** UPI link without an amount (member types it in their UPI app). */
+function upiPlainLink() {
+  return appLink(null, upiQuery(null, 'Maintenance' + (S.me && S.me.flat ? ' Flat ' + S.me.flat : '')));
+}
+
+function copyText(text) {
+  const done = () => toast('Copied');
+  const fallback = () => {
+    try {
+      const t = h('textarea', { readonly: true, style: 'position:fixed;opacity:0' }); t.value = text;
+      document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove();
+      ok ? done() : toast('Long-press the text to copy it');
+    } catch (e) { toast('Long-press the text to copy it'); }
+  };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+}
+const kv = (k, v, copy) => v ? h('div', { class: 'kv' }, h('span', { class: 'k' }, k), h('span', { class: 'v' }, v),
+  copy && h('button', { type: 'button', class: 'copy', onclick: () => copyText(v) }, 'Copy')) : null;
+
+/** The society's UPI and bank details, shown to every member. */
+function payCard() {
+  const p = S.pay;
+  if (!p) return null;
+  return h('div', { class: 'card' },
+    h('h3', null, 'Pay maintenance'),
+    h('p', { class: 'meta', style: 'margin-bottom:6px' }, 'Pay by UPI or bank transfer, then tap “I’ve paid” and enter the reference number.'),
+    p.upiApps && payAddress() && h('div', { class: 'actions', style: 'margin:4px 0 8px' },
+      h('button', { type: 'button', class: 'btn', onclick: () => payWith(null) }, icon('wallet'), 'Pay with a UPI app')),
+    p.upiId && [kv('UPI ID', p.upiId, true), kv('Pay to', p.upiName)],
+    p.bank && [
+      h('p', { class: 'meta', style: 'margin:10px 0 2px;font-weight:650' }, 'Bank transfer (NEFT / IMPS)'),
+      kv('Account name', p.bank.accountName, true), kv('Account no.', p.bank.accountNumber, true),
+      kv('IFSC', p.bank.ifsc, true), kv('Bank', p.bank.bankName)]);
+}
+
+/** Everything a member owes now, as lines with amounts and due dates. */
+function dueLines(n) {
+  return h('div', { class: 'duelines' }, n.items.map(x => h('div', { class: 'kv' },
+    h('span', { class: 'k' }, dueLabel(x), h('br'), h('small', { class: x.overdue ? 'over' : '' },
+      x.status === 'Verifying' ? 'Being checked' : (x.overdue ? 'Overdue since ' : 'Due by ') + fmtD(x.dueDate))),
+    h('span', { class: 'v' }, money(x.amount)))));
+}
+const openIds = n => n.items.filter(x => x.status === 'Unpaid').map(x => x.id);
+function payDue(n) {
+  const open = n.items.filter(x => x.status === 'Unpaid');
+  payWith(open.length === 1 ? open[0] : { amount: n.total, note: 'Society dues Flat ' + n.flat });
+}
+function claimDue(n) {
+  claimPaid({ ids: openIds(n), amount: n.total });
+}
+function dueTitle(n) {
+  const open = n.items.filter(x => x.status === 'Unpaid');
+  const kinds = new Set(open.map(x => x.kind));
+  const what = kinds.size > 1 || open.length > 1 ? 'Payment' : kinds.has('Municipal tax') ? 'Municipal tax' : 'Maintenance';
+  return what + (n.overdue ? ' overdue' : ' due');
+}
+
+/** On opening the app: show the newest notice the member hasn't read yet. Returns true if shown. */
+function maybeNoticePopup(list, seen) {
+  const fresh = (list || []).filter(n => n.date > seen).sort((a, b) => b.date.localeCompare(a.date));
+  if (!fresh.length) return false;
+  const n = fresh[0];
+  setTimeout(() => {
+    if (sheetEl || S.tab !== 'home') return;
+    openSheet('New notice', h('div', null,
+      h('h3', { style: 'margin:0 0 4px' }, n.title),
+      h('p', { class: 'meta' }, fmtD(n.date) + ' · ' + n.postedBy),
+      h('p', { class: 'body', style: 'white-space:pre-wrap;margin-top:10px' }, n.message),
+      fresh.length > 1 && h('p', { class: 'meta', style: 'margin-top:8px' }, '+ ' + (fresh.length - 1) + ' more new notice' + (fresh.length > 2 ? 's' : '')),
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'btn', onclick: closeSheet }, 'OK'),
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => { closeSheet(); render('notices'); } }, 'All notices'))));
+    noticesSeen(S.noticeLatest);
+  }, 300);
+  return true;
+}
+
+/** Pop-up from the 1st of the month while something is unpaid (once a day). */
+function maybeDuePopup(n) {
+  if (!n || n.verifying) return;
+  const key = 'sa_duepop_' + n.flat + '_' + todayLocal();
+  if (store.get(key)) return;
+  setTimeout(() => {
+    if (sheetEl || S.tab !== 'home') return;
+    store.set(key, '1');
+    openSheet(dueTitle(n), h('div', null,
+      h('div', { class: 'duebig' + (n.overdue ? ' over' : '') },
+        h('div', { class: 'amount' }, money(n.total)),
+        h('p', { class: 'meta' }, 'Flat ' + n.flat),
+        h('p', { class: 'dueline' }, n.overdue ? 'Please pay as soon as possible.' : 'Please pay by ' + fmtD(n.dueDate) + '.')),
+      dueLines(n),
+      h('div', { class: 'actions' },
+        S.pay && h('button', { type: 'button', class: 'btn', onclick: () => { closeSheet(); payDue(n); } }, icon('wallet'), 'Pay now'),
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => { closeSheet(); claimDue(n); } }, 'I’ve paid'),
+        h('button', { type: 'button', class: 'btn ghost', onclick: closeSheet }, 'Later'))));
+  }, 600);
+}
+
+function dueBanner(n) {
+  if (!n) return null;
+  return h('div', { class: 'card duecard' + (n.overdue ? ' over' : '') },
+    h('div', { class: 'row' },
+      h('div', { class: 'grow' },
+        h('h3', null, n.verifying ? 'Payment being checked' : dueTitle(n)),
+        h('p', { class: 'meta' }, n.verifying ? 'The treasurer will confirm it soon'
+          : n.overdue ? 'Overdue, please pay soon' : 'Pay by ' + fmtD(n.dueDate))),
+      !n.verifying && h('div', { class: 'amount' }, money(n.total))),
+    !n.verifying && n.items.length > 1 && dueLines(n),
+    !n.verifying && h('div', { class: 'actions' },
+      S.pay && h('button', { type: 'button', class: 'btn', onclick: () => payDue(n) }, icon('wallet'), 'Pay now'),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => claimDue(n) }, 'I’ve paid')));
+}
+
+/** Member: pay 1, 3, 6 or 12 months of maintenance in one go. */
+function advanceCard() {
+  if (!S.me.flat) return null;
+  const info = h('div');
+  const btns = [1, 3, 6, 12].map(n => {
+    const b = h('button', { type: 'button', class: 'chip pick' }, n === 12 ? '1 year' : n + (n > 1 ? ' months' : ' month'));
+    b.addEventListener('click', async () => {
+      btns.forEach(x => x.classList.toggle('on', x === b));
+      info.replaceChildren(h('p', { class: 'meta' }, 'Working it out…'));
+      try {
+        const p = await call('dues.plan', { months: n });
+        const range = fmtMonth(p.from) + (p.items.length > 1 ? ' to ' + fmtMonth(p.to) : '');
+        info.replaceChildren(
+          h('div', { class: 'row', style: 'margin-top:10px' },
+            h('div', { class: 'grow' }, h('p', { class: 'meta' }, p.items.length + (p.items.length > 1 ? ' months: ' : ' month: ') + range)),
+            h('div', { class: 'amount' }, money(p.total))),
+          h('div', { class: 'actions' },
+            S.pay && S.pay.upiApps && payAddress() && h('button', { type: 'button', class: 'btn', onclick: () =>
+              payWith({ amount: p.total, note: 'Maintenance ' + p.items.length + 'm Flat ' + p.flat }) }, icon('wallet'), 'Pay ' + money(p.total)),
+            h('button', { type: 'button', class: 'btn ghost', onclick: () => formSheet('I have paid ' + money(p.total) + ' for ' + p.items.length + (p.items.length > 1 ? ' months' : ' month'), [
+              { name: 'ref', label: 'Payment reference / UTR number (shown in your payment or bank app after paying)', required: true, max: 40, placeholder: 'e.g. 433812345678' }
+            ], 'Send for verification', v => act('dues.advance', { months: n, ref: v.ref }, 'Sent. The treasurer will confirm it.')) }, 'I’ve paid')));
+      } catch (e) { info.replaceChildren(); if (e.message !== 'AUTH') toast(msg(e)); }
+    });
+    return b;
+  });
+  return h('div', { class: 'card' },
+    h('h3', null, 'Pay for several months'),
+    h('p', { class: 'meta' }, 'Paying 3 months, 6 months or a full year at once? Pick one. It starts from your oldest unpaid month.'),
+    h('div', { class: 'actions' }, btns), info);
+}
+
+/** Treasurer: the + button. */
+function financeAdd() {
+  openSheet('Add', h('div', { class: 'list' },
+    menuItem('calendar', 'Monthly maintenance for all flats', () => { closeSheet(); newMaintenance(); }),
+    menuItem('file', 'Municipal tax', () => { closeSheet(); newTax(); }),
+    menuItem('wallet', 'Record a payment (cash, cheque, several months)', () => { closeSheet(); recordPayment(); })));
+}
+function newMaintenance() {
+  formSheet('Monthly maintenance', [
+    { name: 'month', label: 'Month', type: 'month', required: true },
+    { name: 'amount', label: 'Same amount for every flat (₹). Leave blank to use each flat’s own charge', type: 'number', min: 1, inputmode: 'decimal' }
+  ], 'Add maintenance for all flats', async v => { const n = await call('dues.generate', v); toast('Maintenance added for ' + n + ' flat(s)'); refresh(); });
+}
+async function newTax() {
+  let types = [];
+  try { types = [...new Set((await call('flats.list')).flats.map(f => f.type))]; } catch (e) { if (e.message !== 'AUTH') toast(msg(e)); return; }
+  if (!types.length) { toast('Add the flats first (Flat charges & due date)'); return; }
+  formSheet('Municipal tax', [
+    { name: 'title', label: 'Name (members see this)', required: true, max: 80, placeholder: 'e.g. Municipal tax Oct 2026 to Mar 2027' },
+    { name: 'dueDate', label: 'Last date to pay', type: 'date', required: true },
+    ...types.map(t => ({ name: 'amt_' + t, label: 'Tax per ' + t + ' flat (₹)', type: 'number', required: true, min: 1, inputmode: 'decimal' }))
+  ], 'Add municipal tax for all flats', async v => {
+    const amounts = {}; types.forEach(t => { amounts[t] = v['amt_' + t]; });
+    const n = await call('tax.create', { title: v.title, dueDate: v.dueDate, amounts });
+    toast('Municipal tax added for ' + n + ' flats. Use “Edit amount” for any flat that differs.'); refresh();
+  });
+}
+async function recordPayment() {
+  let flats = [];
+  try { flats = (await call('flats.list')).flats.map(f => f.flat); } catch (e) { if (e.message !== 'AUTH') toast(msg(e)); return; }
+  if (!flats.length) { toast('Add the flats first (Flat charges & due date)'); return; }
+  formSheet('Record a maintenance payment', [
+    { name: 'flat', label: 'Flat', type: 'select', options: flats },
+    { name: 'months', label: 'How many months', type: 'select', options: ['1 month', '2 months', '3 months', '6 months', '12 months (1 year)'] },
+    { name: 'ref', label: 'Cash / cheque no. / UTR (optional)', max: 40 }
+  ], 'Mark as paid', async v => {
+    const r = await call('dues.record', { flat: v.flat, months: parseInt(v.months, 10), ref: v.ref });
+    toast(v.flat + ': ' + fmtMonth(r.from) + (r.items.length > 1 ? ' to ' + fmtMonth(r.to) : '') + ' paid (' + money(r.total) + ')'); refresh();
+  });
+}
+
+/** Treasurer: edit each flat's type and monthly charge. */
+function flatChargesEditor(data) {
+  const types = (S.enums && S.enums.flatTypes) || ['1RK', '1BHK', 'Other'];
+  const box = h('div');
+  const rowsEl = h('div', { class: 'list' });
+  const addRow = f => {
+    const flat = h('input', { value: f.flat || '', maxlength: 20, placeholder: 'A-01', 'aria-label': 'Flat' });
+    flat.value = f.flat || '';
+    const type = h('select', { 'aria-label': 'Type' }, types.map(t => h('option', { value: t, selected: t === (f.type || '1BHK') }, t)));
+    const amt = h('input', { type: 'number', min: 1, inputmode: 'decimal', 'aria-label': 'Monthly charge' });
+    amt.value = f.amount ? String(Number(f.amount)) : '';
+    const del = h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Remove flat', onclick: () => r.remove() }, icon('trash'));
+    const r = h('div', { class: 'item fc' }, flat, type, h('span', { class: 'rs' }, '₹'), amt, del);
+    rowsEl.appendChild(r);
+  };
+  data.flats.forEach(addRow);
+  const save = h('button', { type: 'button', class: 'btn block' }, 'Save flat charges');
+  save.addEventListener('click', async () => {
+    const flats = [...rowsEl.children].map(r => {
+      const [flat, type, , amt] = r.children;
+      return { flat: flat.value.trim().toUpperCase(), type: type.value, amount: amt.value };
+    }).filter(f => f.flat);
+    save.disabled = true;
+    try { const n = await call('flats.save', { flats }); toast(n + ' flats saved'); }
+    catch (e) { if (e.message !== 'AUTH') toast(msg(e)); }
+    finally { save.disabled = false; }
+  });
+  box.append(
+    h('p', { class: 'meta', style: 'margin-bottom:8px' }, 'Monthly maintenance for each flat. Each new month uses these amounts.'),
+    rowsEl,
+    h('button', { type: 'button', class: 'btn ghost block', style: 'margin:8px 0', onclick: () => addRow({}) }, icon('plus'), 'Add a flat'),
+    save,
+    h('div', { class: 'card', style: 'margin-top:14px' }, form([
+      { name: 'dueDay', label: 'Last day to pay each month (1–28)', type: 'number', value: String(data.dueDay), min: 1, inputmode: 'numeric' },
+      { name: 'autoBills', label: 'Add each month’s maintenance automatically on the 1st' + (data.autoFrom ? ' (from ' + fmtMonth(data.autoFrom) + ')' : ''), type: 'checkbox', value: data.autoBills }
+    ], 'Save', async v => { await call('billing.save', v); toast('Saved'); })));
+  return box;
+}
+
+function remindLink(d) {
+  const text = 'Dear ' + (d.name || 'member') + ', a gentle reminder that the ' + S.society + ' ' +
+    (isTax(d) ? (d.title || 'municipal tax') : 'maintenance for ' + fmtMonth(d.month)) + ' of ' + money(d.amount) + ' (flat ' + d.flat + ') is pending' + (d.dueDate ? ', due by ' + fmtD(d.dueDate) : '') + '.' +
+    (S.pay && S.pay.upiId ? '\nUPI: ' + S.pay.upiId : '') +
+    (S.appUrl ? '\nPay in the society app: ' + S.appUrl : '') + '\nThank you.';
+  return 'https://wa.me/' + d.phone + '?text=' + encodeURIComponent(text);
+}
+
+/** UPI deep link: opens GPay / PhonePe / BHIM / bank app with payee, amount and note filled in. */
+function upiLink(d) {
+  const enc = encodeURIComponent;
+  const note = ('Maintenance ' + fmtMonth(d.month) + ' Flat ' + d.flat).slice(0, 50);
+  return 'upi://pay?pa=' + S.pay.upiId + '&pn=' + enc(S.pay.upiName) + '&am=' + Number(d.amount).toFixed(2) +
+         '&cu=INR&tn=' + enc(note);
+}
+
+function claimPaid(d) {
+  formSheet('I have paid ' + money(d.amount), [
+    { name: 'ref', label: 'Payment reference / UTR number (shown in your payment or bank app after paying)', required: true, max: 40, inputmode: 'text', placeholder: 'e.g. 433812345678' }
+  ], 'Send for verification', v => act('dues.claim', d.ids ? { ids: d.ids, ref: v.ref } : { id: d.id, ref: v.ref }, 'Sent. The treasurer will confirm it.'));
+}
+
+const noticeCard = (n, compact, isNew) => h('div', { class: 'card' + (isNew ? ' newcard' : '') },
+  h('div', { class: 'row' },
+    h('div', { class: 'grow' }, h('h3', null, n.title), h('p', { class: 'meta' }, fmtD(n.date) + ' · ' + n.postedBy)),
+    isNew && h('span', { class: 'chip warn' }, 'New'),
+    n.pinned === 'yes' && h('span', { class: 'chip' }, 'Pinned')),
+  h('p', { class: 'body' }, n.message),
+  isStaff() && compact !== true && h('div', { class: 'actions' }, delBtn('notices.delete', n.id, 'notice')));
+
+const eventCard = (e, compact) => {
+  const d = parseD(e.date);
+  return h('div', { class: 'card' },
+    h('div', { class: 'row' },
+      h('div', { class: 'datebox' }, h('b', null, d ? String(d.getDate()) : '–'), h('span', null, d ? d.toLocaleDateString('en-IN', { month: 'short' }) : '')),
+      h('div', { class: 'grow' }, h('h3', null, e.title),
+        h('p', { class: 'meta' }, [d && d.toLocaleDateString('en-IN', { weekday: 'long' }), e.time && fmtTime(e.time), e.venue].filter(Boolean).join(' · ')))),
+    e.description && h('p', { class: 'body' }, e.description),
+    isStaff() && compact !== true && h('div', { class: 'actions' }, delBtn('events.delete', e.id, 'event')));
+};
+
+function newComplaint() {
+  formSheet('Raise a complaint', [
+    { name: 'category', label: 'Category', type: 'select', options: S.enums.complaintCats },
+    { name: 'description', label: 'What is the problem?', type: 'textarea', required: true },
+    { name: 'photo', label: 'Photo (optional)', type: 'file', accept: 'image/jpeg,image/png,image/webp' }
+  ], 'Submit complaint', v => act('complaints.create', v, 'Complaint submitted'));
+}
+
+/* ---------- Shell & navigation ---------- */
+const NAV = [['home', 'Home', 'home'], ['notices', 'Notices', 'bell'], ['chat', 'Chat', 'chat'], ['dues', 'Dues', 'wallet'], ['more', 'More', 'grid']];
+const MORE_TABS = ['events', 'contacts', 'docs', 'directory', 'admin', 'profile', 'requests', 'complaints'];
+
+function setHeader() {
+  const me = S.me || {};
+  $('avatar').textContent = initials(me.name || me.email);
+  $('hello').textContent = 'Hi, ' + (me.name || 'Neighbour');
+  $('soc').textContent = S.society + (me.flat ? ' · Flat ' + me.flat : '');
+  document.title = S.society;
+  const mb = $('modeBtn');
+  const canSwitch = me.realRole && me.realRole !== 'resident';
+  mb.hidden = !canSwitch;
+  if (canSwitch) mb.textContent = S.viewAs === 'owner' ? 'Owner view ⇄' : roleName(me.realRole) + ' view ⇄';
+}
+
+/** Admin/committee/treasurer: flip between their own view and what an ordinary owner sees. */
+function switchView() {
+  if (!S.me || !S.me.realRole || S.me.realRole === 'resident') return;
+  S.viewAs = S.viewAs === 'owner' ? 'role' : 'owner';
+  store.set('sa_view', S.viewAs === 'owner' ? 'owner' : null);
+  toast(S.viewAs === 'owner' ? 'Now viewing as owner of flat ' + (S.me.flat || '') : 'Back to ' + roleName(S.me.realRole) + ' view');
+  start();
+}
+$('modeBtn').addEventListener('click', switchView);
+function buildNav() {
+  $('nav').replaceChildren(...NAV.map(([k, l, i]) =>
+    h('button', { type: 'button', 'data-tab': k, onclick: () => render(k) }, h('span', { class: 'pillbg' }, icon(i)), l)));
+}
+function showShell() { $('screen').replaceChildren(); $('shell').hidden = false; }
+
+/* Instant screens: each page is shown straight away from what it looked like last time,
+   then quietly refreshed with fresh data from the server. */
+const VIEW_CACHE = {};
+const NO_VIEW_CACHE = ['chatroom', 'profile'];
+let renderSeq = 0;
+function clearViewCache() { Object.keys(VIEW_CACHE).forEach(k => delete VIEW_CACHE[k]); }
+
+async function render(tab, pre) {
+  S.tab = tab;
+  const seq = ++renderSeq;
+  if (tab !== 'chatroom') stopChatPoll();
+  const navKey = tab === 'chatroom' ? 'chat' : MORE_TABS.includes(tab) ? 'more' : tab;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === navKey));
+  const m = $('main');
+  const cached = !NO_VIEW_CACHE.includes(tab) && VIEW_CACHE[tab];
+  if (cached) m.replaceChildren(...cached);
+  else m.replaceChildren(h('div', { class: 'skel' }), h('div', { class: 'skel' }), h('div', { class: 'skel' }));
+  window.scrollTo(0, 0);
+  try {
+    const out = [].concat(await VIEWS[tab](pre)).flat(Infinity).filter(x => x instanceof Node);
+    if (!NO_VIEW_CACHE.includes(tab)) VIEW_CACHE[tab] = out;
+    if (S.tab !== tab || seq !== renderSeq) return;
+    // Don't yank the page away while someone is typing in it
+    const typing = document.activeElement && m.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if (cached && typing) return;
+    const y = window.scrollY;
+    m.replaceChildren(...out);
+    if (cached) window.scrollTo(0, y);
+  } catch (e) {
+    if (cached && e.message === 'NET') { toast('Offline: showing the last saved screen'); return; }
+    if (e.message !== 'AUTH' && S.tab === tab) {
+      m.replaceChildren(emptyState('wifi', msg(e)), h('button', { type: 'button', class: 'btn block', onclick: refresh }, 'Try again'));
+    }
+  }
+}
+const refresh = () => render(S.tab);
+$('refreshBtn').addEventListener('click', () => refresh());
+
+/** Android back button. Returns true if handled. */
+window.appBack = function () {
+  if (sheetEl) { closeSheet(); return true; }
+  if (S.me && S.tab !== 'home') { render(S.tab === 'chatroom' ? 'chat' : MORE_TABS.includes(S.tab) ? 'more' : 'home'); return true; }
+  return false;
+};
+
+/* ---------- Entry screens ---------- */
+function authScreen(title, lead, ...content) {
+  $('shell').hidden = true; closeSheet();
+  $('screen').replaceChildren(h('div', { class: 'auth' },
+    h('div', { class: 'logo' }, icon('home')), h('h1', null, title), h('p', { class: 'lead' }, lead), content));
+}
+
+function showSetup(note) {
+  const inp = h('input', { type: 'url', placeholder: 'https://script.google.com/macros/s/…/exec', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+  inp.value = store.get('sa_api') || '';
+  const btn = h('button', { type: 'submit', class: 'btn block' }, 'Connect');
+  const f = h('form', { class: 'card' }, h('label', { class: 'f' }, 'Society app link', inp), btn);
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = inp.value.trim();
+    if (!API_RE.test(v)) { toast("That doesn't look like the society app link. Please check with your admin."); return; }
+    btn.disabled = true;
+    const old = store.get('sa_api');
+    store.set('sa_api', v);
+    try {
+      S.society = await run('appName');
+      if (old !== v) saveToken(null);
+      showLogin();
+    } catch (err) { store.set('sa_api', old); toast(msg(err)); }
+    finally { btn.disabled = false; }
+  });
+  authScreen('Connect to your society', note || 'Paste the app link shared by your society admin. You only need to do this once.', f);
+}
+
+function showEmailLogin(note) {
+  const emailIn = h('input', { type: 'email', required: true, autocomplete: 'email', maxlength: 254, placeholder: 'you@example.com' });
+  const codeIn = h('input', { type: 'text', inputmode: 'numeric', maxlength: 6, autocomplete: 'one-time-code', placeholder: '6-digit code' });
+  const codeBox = h('div', { hidden: true }, h('label', { class: 'f' }, 'Login code (check your email)', codeIn));
+  const btn = h('button', { type: 'submit', class: 'btn block' }, 'Send login code');
+  let stage = 'email';
+  const f = h('form', { class: 'card' }, h('label', { class: 'f' }, 'Email', emailIn), codeBox, btn);
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); btn.disabled = true;
+    try {
+      if (stage === 'email') {
+        const r = await run('requestOtp', emailIn.value);
+        toast(r.message); stage = 'code'; emailIn.readOnly = true;
+        codeBox.hidden = false; btn.textContent = 'Log in'; codeIn.focus();
+      } else {
+        const r = await run('verifyOtp', emailIn.value, codeIn.value);
+        if (!r.ok) { toast(r.message); return; }
+        saveToken(r.token); await start();
+      }
+    } catch (err) { toast(msg(err)); } finally { btn.disabled = false; }
+  });
+  authScreen('Committee login', note || 'For committee members and admins: log in with the email address registered in the app.', f,
+    h('button', { type: 'button', class: 'linkbtn', onclick: () => showEmailLogin() }, 'Use a different email'),
+    h('button', { type: 'button', class: 'linkbtn', onclick: () => showLogin() }, 'Back to flat login'),
+    !IN_GAS && h('button', { type: 'button', class: 'linkbtn', onclick: () => showSetup() }, 'Change society link'));
+}
+
+/** Default login: choose your flat. The link goes to the WhatsApp number registered for that flat. */
+async function showLogin(note) {
+  authScreen(S.society, 'Loading flats…');
+  let flats = [];
+  try { flats = await run('flatList'); } catch (e) { if (e.message === 'NET') return showOffline(msg(e)); }
+  // Two boxes: Wing, then Flat no. (flats are stored as "A-18": wing "A", number "18")
+  const wings = {};
+  flats.forEach(f => {
+    const m = /^([A-Za-z]+)-(.+)$/.exec(f);
+    const w = m ? m[1].toUpperCase() : '—';
+    const num = m ? m[2].replace(/^0+(?=\d)/, '') : f;
+    (wings[w] = wings[w] || []).push({ value: f, num });
+  });
+  const wingSel = h('select', { required: true, 'aria-label': 'Wing' }, h('option', { value: '' }, 'e.g. A'),
+    Object.keys(wings).sort().map(w => h('option', { value: w }, w === '—' ? 'Other' : w)));
+  const flatSel = h('select', { required: true, disabled: true, 'aria-label': 'Flat number' }, h('option', { value: '' }, 'e.g. 18'));
+  wingSel.addEventListener('change', () => {
+    const list = (wings[wingSel.value] || []).slice().sort((a, b) => a.num.localeCompare(b.num, undefined, { numeric: true }));
+    flatSel.replaceChildren(h('option', { value: '' }, 'e.g. 18'), ...list.map(x => h('option', { value: x.value }, x.num)));
+    flatSel.disabled = !list.length;
+  });
+  const btn = h('button', { type: 'submit', class: 'btn block' }, 'Request login link');
+  const f = h('form', { class: 'card' },
+    h('div', { class: 'two' }, h('label', { class: 'f' }, 'Wing', wingSel), h('label', { class: 'f' }, 'Flat no.', flatSel)),
+    h('p', { class: 'meta', style: 'margin:-4px 0 12px' }, 'Example: Wing A, Flat 18'),
+    btn);
+  const sel = flatSel;
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!wingSel.value) { toast('Choose your wing'); return; }
+    if (!sel.value) { toast('Choose your flat number'); return; }
+    btn.disabled = true;
+    try {
+      const r = await run('requestLink', sel.value, deviceId());
+      if (!r.ok) { toast(r.message); return; }
+      if (!IN_GAS && !IS_APP) return showPasteLink(r.message);
+      authScreen('Check WhatsApp', r.message + ' Open the link on this phone' + (IS_APP ? ' (tap “Log in inside the Android app”)' : ', in this browser') + '. It works once and expires in 24 hours.',
+        h('button', { type: 'button', class: 'btn block ghost', onclick: () => showLogin() }, 'Back'));
+    } catch (err) { toast(msg(err)); } finally { btn.disabled = false; }
+  });
+  authScreen(S.society, note || 'Choose your wing and flat number. A committee member will send a login link on WhatsApp to the mobile number registered for that flat.',
+    flats.length ? f : h('div', { class: 'card' }, h('p', { class: 'meta' }, 'No flats are set up yet. Please contact the society committee.')),
+    h('button', { type: 'button', class: 'linkbtn', onclick: () => showEmailLogin() }, 'Committee login with email'),
+    !IN_GAS && !IS_APP && h('button', { type: 'button', class: 'linkbtn', onclick: () => showPasteLink() }, 'I already have a login link'),
+    !IN_GAS && h('button', { type: 'button', class: 'linkbtn', onclick: () => showSetup() }, 'Change society link'));
+}
+
+/** iPhone / home-screen app: links from WhatsApp open in Safari, not in the app, so the member pastes the link here. */
+function showPasteLink(note) {
+  const box = h('textarea', { rows: 3, placeholder: 'Paste the login link here', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+  const btn = h('button', { type: 'submit', class: 'btn block' }, 'Log in');
+  const f = h('form', { class: 'card' }, h('label', { class: 'f' }, 'Login link from WhatsApp', box), btn);
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = /login=([a-f0-9]{64})/.exec(box.value) || /\b([a-f0-9]{64})\b/.exec(box.value);
+    if (!m) { toast('Paste the whole link from the WhatsApp message'); return; }
+    btn.disabled = true;
+    try {
+      const r = await run('verifyLink', m[1], deviceId());
+      if (!r.ok) { toast(r.message); return; }
+      saveToken(r.token); await start();
+    } catch (err) { toast(msg(err)); } finally { btn.disabled = false; }
+  });
+  authScreen('Check WhatsApp', (note ? note + ' ' : '') +
+    'When the message arrives, press and hold the link, tap Copy, then come back here and paste it. Don\'t open it in Safari. It works once and expires in 24 hours.', f,
+    h('button', { type: 'button', class: 'linkbtn', onclick: () => showLogin() }, 'Back'));
+}
+
+/** Opened from a WhatsApp login link. */
+function showLinkLogin(token) {
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const btn = h('button', { type: 'button', class: 'btn block' }, 'Log in');
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try {
+      const r = await run('verifyLink', token, deviceId());
+      if (!r.ok) {
+        if (r.wrongDevice) { toast(r.message); return; }
+        showLogin(r.message); return;
+      }
+      saveToken(r.token); await start();
+    } catch (e) { toast(msg(e)); } finally { btn.disabled = false; }
+  });
+  authScreen('Welcome to ' + S.society, 'Tap Log in. The link works only once, and only on the phone where you requested it.', btn,
+    IN_GAS && isAndroid && h('a', { class: 'btn block ghost', href: 'societyapp://login?t=' + token, target: '_top', style: 'margin-top:10px' },
+      'Log in inside the Android app instead'));
+}
+
+/** Committee: create a one-time link and open WhatsApp with the message ready to send. */
+async function sendLink(key) {
+  toast('Creating login link…');
+  try {
+    const r = await call('login.link', { key });
+    const text = 'Hi ' + r.name + ', here is your login link for the ' + r.society + ' app:\n' + r.link +
+      '\n\nIt works once and expires in ' + r.hours + ' hours. Please don\'t share it with anyone.';
+    const wa = 'https://wa.me/' + r.phone + '?text=' + encodeURIComponent(text);
+    openSheet('Send login link', h('div', null,
+      h('p', { class: 'meta' }, 'This opens WhatsApp with the message below, addressed to +' + r.phone + '. Just press Send.'),
+      h('div', { class: 'note' }, h('p', { class: 'body' }, text)),
+      h('a', { class: 'btn block', href: wa, target: '_blank', rel: 'noopener', style: 'margin-top:14px' }, icon('phone'), 'Open WhatsApp')));
+    $('toast').classList.remove('show');
+    if (S.tab === 'requests') refresh();
+  } catch (e) { if (e.message !== 'AUTH') toast(msg(e)); }
+}
+
+function showOffline(text) {
+  authScreen("Can't connect", text,
+    h('button', { type: 'button', class: 'btn block', onclick: () => start() }, 'Try again'),
+    !IN_GAS && h('button', { type: 'button', class: 'linkbtn', onclick: () => showSetup() }, 'Change society link'));
+}
+
+async function start() {
+  if (!IN_GAS && !store.get('sa_api')) { if (DEFAULT_API) store.set('sa_api', DEFAULT_API); else return showSetup(); }
+  const linkToken = S.linkToken; S.linkToken = null;
+  if (linkToken) {
+    try { S.society = await run('appName'); } catch (e) { if (e.message === 'NET') return showOffline(msg(e)); }
+    return showLinkLogin(linkToken);
+  }
+  if (!S.token) {
+    try { if (HAS_BRIDGE && AndroidBridge.uiOk) AndroidBridge.uiOk(); } catch (e) {}
+    try { S.society = await run('appName'); } catch (e) { if (e.message === 'NET') return showOffline(msg(e)); }
+    return showLogin();
+  }
+  clearViewCache();
+  // Show the home screen instantly from the last saved copy, then refresh it from the server.
+  let saved = null;
+  try { saved = JSON.parse(store.get('sa_home') || 'null'); } catch (e) {}
+  const open0 = S.openTab;
+  if (saved && saved.me && (saved.viewAs || 'role') === (S.viewAs || 'role')) {
+    S.me = saved.me; S.enums = saved.enums; S.society = saved.society; S.pay = saved.payment || null; S.appUrl = saved.appUrl || '';
+    S.noticeLatest = saved.noticeLatest || ''; S.chatLatest = saved.chatLatest || '';
+    showShell(); setHeader(); buildNav(); updateNoticeDot(); updateChatDot();
+    if (!open0) render('home', saved);
+  }
+  try {
+    const d = await call('home');
+    try { store.set('sa_home', JSON.stringify(Object.assign({}, d, { viewAs: S.viewAs || 'role' }))); } catch (e) {}
+    S.me = d.me; S.enums = d.enums; S.society = d.society; S.pay = d.payment || null; S.appUrl = d.appUrl || '';
+    S.noticeLatest = d.noticeLatest || '';
+    S.chatLatest = d.chatLatest || '';
+    if (!store.get('sa_cseen')) store.set('sa_cseen', S.chatLatest || ' ');
+    if (!store.get('sa_nseen')) store.set('sa_nseen', S.noticeLatest || ' ');   // first run: older notices count as read
+    showShell(); setHeader(); buildNav(); updateNoticeDot(); updateChatDot(); syncAndroid();
+    try { if (HAS_BRIDGE && AndroidBridge.uiOk) AndroidBridge.uiOk(); } catch (e) {}
+    setTimeout(checkAppUpdate, 4000);
+    const open = S.openTab; S.openTab = null;
+    if (open) render(open);
+    else if (!saved || S.tab === 'home') render('home', d);
+    else VIEW_CACHE.home = null;
+    // Fetch the next pages people usually open, so they appear instantly
+    setTimeout(() => {
+      if (!S.me) return;
+      prefetch('notices.list'); prefetch('chat.rooms');
+      prefetch('dues.list', { month: S.duesMonth });
+    }, 800);
+  } catch (e) {
+    if (e.message === 'AUTH') return;
+    if (e.message === 'NET') { if (saved) { toast('Offline: showing saved information'); return; } return showOffline(msg(e)); }
+    endSession(); showLogin(msg(e));
+  }
+}
+
+/* ---------- Screens ---------- */
+const VIEWS = {
+  async home(pre) {
+    const d = pre || await call('home');
+    S.me = d.me; S.pay = d.payment || null; S.society = d.society || S.society; setHeader();
+    const me = d.me;
+    const due = d.dues.reduce((s, x) => s + Number(x.amount || 0), 0);
+    const seenBefore = store.get('sa_nseen') || '';
+    if (!maybeNoticePopup(d.notices, seenBefore)) maybeDuePopup(d.dueNotice);
+    return [
+      S.viewAs === 'owner' && me.realRole !== 'resident' && h('div', { class: 'ownerbar' },
+        h('span', null, 'You are seeing the app as an owner of flat ' + (me.flat || '')),
+        h('button', { type: 'button', class: 'copy', onclick: switchView }, 'Back to ' + roleName(me.realRole))),
+      dueBanner(d.dueNotice),
+      h('section', { class: 'hero' },
+        h('div', { class: 'k' }, greeting()),
+        h('div', { class: 't' }, me.name || 'Neighbour'),
+        h('div', { class: 's' }, [me.flat && 'Flat ' + me.flat, roleName(me.role)].filter(Boolean).join(' · '))),
+      h('div', { class: 'stats' },
+        stat('wallet', due > 0 ? money(due) : 'All paid', due > 0 ? 'Dues pending' : 'Maintenance', due > 0 ? 'warn' : '', () => render('dues')),
+        stat('clipboard', String(d.openComplaints || 0), isStaff() ? 'Open complaints' : 'My open issues', '', () => render('complaints')),
+        stat('calendar', String(d.upcomingCount || 0), 'Upcoming events', '', () => render('events'))),
+      secHead('Quick actions'),
+      h('div', { class: 'quick' },
+        quick('wallet', 'Pay dues', () => render('dues')),
+        quick('clipboard', 'Complaint', newComplaint),
+        quick('phone', 'Emergency', () => render('contacts')),
+        quick('file', 'Documents', () => render('docs'))),
+      secHead('Notices', 'See all', () => render('notices')),
+      listOr(d.notices, n => noticeCard(n, true, n.date > seenBefore), ['bell', 'No notices yet']),
+      d.events.length && [secHead('Coming up', 'Calendar', () => render('events')), d.events.map(e => eventCard(e, true))]
+    ];
+  },
+
+  async notices() {
+    const list = await call('notices.list');
+    noticesSeen(list.reduce((m, n) => n.date > m ? n.date : m, S.noticeLatest || ''));
+    return [
+      pageHead('Notices', 'Announcements from the committee'),
+      listOr(list, n => noticeCard(n), ['bell', 'No notices yet']),
+      isStaff() && fab('Post a notice', () => formSheet('Post a notice', [
+        { name: 'title', label: 'Title', required: true, max: 100 },
+        { name: 'message', label: 'Message', type: 'textarea', required: true },
+        { name: 'pinned', label: 'Pin to everyone’s home screen', type: 'checkbox' }
+      ], 'Post notice', v => act('notices.save', v, 'Notice posted')))
+    ];
+  },
+
+  async complaints() {
+    const all = await call('complaints.list');
+    const E = S.enums;
+    const f = S.cFilter;
+    const list = all.filter(c => f === 'All' || (f === 'Closed' ? c.status === 'Closed' : c.status !== 'Closed'));
+    return [
+      pageHead('Complaints', isStaff() ? 'All flats' : 'Your flat'),
+      h('div', { class: 'seg' }, ['Active', 'Closed', 'All'].map(o =>
+        h('button', { type: 'button', class: o === f ? 'on' : '', onclick: () => { S.cFilter = o; refresh(); } }, o))),
+      listOr(list, c => h('div', { class: 'card' },
+        h('div', { class: 'row' },
+          h('div', { class: 'grow' }, h('h3', null, c.category),
+            h('p', { class: 'meta' }, [c.flat && 'Flat ' + c.flat, fmtD(c.date)].filter(Boolean).join(' · '))),
+          h('span', { class: 'chip ' + statusCls(c.status) }, c.status)),
+        h('p', { class: 'body' }, c.description),
+        (c.assignedTo || c.note) && h('div', { class: 'note' },
+          c.assignedTo && h('p', { class: 'meta' }, 'Assigned to ' + c.assignedTo),
+          c.note && h('p', { class: 'body' }, c.note)),
+        (c.hasPhoto || isStaff()) && h('div', { class: 'actions' },
+          c.hasPhoto && h('button', { type: 'button', class: 'btn ghost', onclick: () => openFile('complaints.photo', c.id) }, icon('image'), 'Photo'),
+          isStaff() && h('button', { type: 'button', class: 'btn', onclick: () => formSheet('Update complaint', [
+            { name: 'status', label: 'Status', type: 'select', options: E.complaintStatus, value: c.status },
+            { name: 'assignedTo', label: 'Assigned to', value: c.assignedTo, max: 100 },
+            { name: 'note', label: 'Update for the resident', type: 'textarea', value: c.note }
+          ], 'Save update', v => act('complaints.update', Object.assign({ id: c.id }, v))) }, 'Update'))
+      ), ['clipboard', f === 'Closed' ? 'No closed complaints' : 'Nothing to fix. All good!']),
+      fab('Raise a complaint', newComplaint)
+    ];
+  },
+
+  async dues() {
+    const fin = isFinance();
+    const list = await call('dues.list', { month: S.duesMonth });
+    const sum = st => list.filter(d => st(d.status)).reduce((s, d) => s + Number(d.amount), 0);
+    const pending = sum(x => x !== 'Paid'), paid = sum(x => x === 'Paid');
+    const out = [pageHead('Dues', fin ? 'Maintenance and municipal tax for all flats' : 'Your maintenance and municipal tax')];
+    if (S.viewAs === 'owner' && S.me.realRole !== 'resident') out.push(h('div', { class: 'ownerbar' },
+      h('span', null, 'Owner view of flat ' + (S.me.flat || '')),
+      h('button', { type: 'button', class: 'copy', onclick: switchView }, 'Back to ' + roleName(S.me.realRole))));
+    if (fin) {
+      const mIn = h('input', { type: 'month' });
+      mIn.value = S.duesMonth;
+      mIn.addEventListener('change', () => { S.duesMonth = mIn.value; refresh(); });
+      out.push(h('label', { class: 'f' }, 'Filter by month', mIn));
+      const count = st => list.filter(d => d.status === st).length;
+      out.push(h('div', { class: 'card' },
+        h('div', { class: 'row' },
+          h('div', { class: 'grow' }, h('p', { class: 'meta' }, 'Pending'), h('div', { class: 'amount' }, money(pending))),
+          h('div', { class: 'right' }, h('p', { class: 'meta' }, 'Collected'), h('div', { class: 'amount' }, money(paid)))),
+        h('div', { class: 'actions' },
+          h('span', { class: 'chip warn' }, count('Unpaid') + ' unpaid'),
+          h('span', { class: 'chip amber' }, count('Verifying') + ' to verify'),
+          h('span', { class: 'chip ok' }, count('Paid') + ' paid'))));
+      const box = h('div', { class: 'card' }, h('p', { class: 'meta' }, 'Loading…'));
+      out.push(h('details', null, h('summary', null, 'Payment details members see (UPI & bank)'), box));
+      const fbox = h('div', { class: 'card' }, h('p', { class: 'meta' }, 'Loading…'));
+      out.push(h('details', null, h('summary', null, 'Flat charges & due date (1RK / 1BHK)'), fbox));
+      out.push(h('button', { type: 'button', class: 'btn ghost block', style: 'margin:4px 0 12px', onclick: () => openFile('export.dues') }, icon('download'), 'Export all dues (Excel / CSV)'));
+      call('flats.list').then(data => fbox.replaceChildren(flatChargesEditor(data))).catch(e => toast(msg(e)));
+      // fill the payment-settings form lazily so the list shows fast
+      call('payment.get').then(cfg => {
+        box.replaceChildren(form([
+          { name: 'upiId', label: 'Society UPI ID (leave blank if the society has none)', value: cfg.upiId, max: 100 },
+          { name: 'upiName', label: 'Payee name shown in UPI apps', value: cfg.upiName, max: 60 },
+          { name: 'accountName', label: 'Bank account name', value: cfg.accountName, max: 80 },
+          { name: 'accountNumber', label: 'Account number', value: cfg.accountNumber, max: 20, inputmode: 'numeric' },
+          { name: 'ifsc', label: 'IFSC', value: cfg.ifsc, max: 11 },
+          { name: 'bankName', label: 'Bank and branch', value: cfg.bankName, max: 60 },
+          { name: 'upiApps', label: 'Show GPay / PhonePe / Paytm / BHIM buttons (pays straight to this bank account)', type: 'checkbox', value: cfg.upiApps }
+        ], 'Save payment details', async v => { await call('payment.save', v); toast('Payment details saved'); start(); }));
+      }).catch(e => toast(msg(e)));
+    } else {
+      out.push(payCard() || h('div', { class: 'card' }, h('p', { class: 'meta' }, 'The treasurer hasn’t added the society’s UPI or bank details yet.')));
+      out.push(advanceCard());
+      out.push(h('div', { class: 'card row' },
+        h('div', { class: 'grow' }, h('p', { class: 'meta' }, 'Pending'), h('div', { class: 'amount' }, money(pending))),
+        h('div', { class: 'right' }, h('p', { class: 'meta' }, 'Paid'), h('div', { class: 'amount' }, money(paid)))));
+    }
+    out.push(listOr(list, d => h('div', { class: 'card' },
+      h('div', { class: 'row' },
+        h('div', { class: 'grow' }, h('h3', null, (fin ? 'Flat ' + d.flat + ' · ' : '') + dueLabel(d)),
+          fin && d.name && h('p', { class: 'meta' }, d.name),
+          d.batch && h('p', { class: 'meta' }, 'Paid together with other months'),
+          h('p', { class: 'meta' }, d.paidDate ? 'Paid on ' + fmtD(d.paidDate) + (fin && d.payRef ? ' · ' + d.payRef : '') : d.status === 'Verifying' ? 'Ref ' + d.payRef + ' · to be checked'
+            : d.dueDate ? (todayLocal() > d.dueDate ? 'Overdue since ' : 'Due by ') + fmtD(d.dueDate) : 'Not paid yet')),
+        h('div', { class: 'right' }, h('div', { class: 'amount' }, money(d.amount)),
+          h('span', { class: 'chip ' + dueCls(d.status) }, d.status === 'Unpaid' && d.dueDate && todayLocal() > d.dueDate ? 'Overdue' : d.status))),
+      d.status === 'Unpaid' && S.me.flat && d.flat === S.me.flat && h('div', { class: 'actions' },
+        S.pay && S.pay.upiApps && payAddress() && h('button', { type: 'button', class: 'btn', onclick: () => payWith(d) }, icon('wallet'), 'Pay ' + money(d.amount)),
+        h('button', { type: 'button', class: 'btn ghost', onclick: () => claimPaid(d) }, 'I’ve paid')),
+      (d.hasReceipt || fin) && h('div', { class: 'actions' },
+        d.hasReceipt && h('button', { type: 'button', class: 'btn ghost', onclick: () => openFile('dues.receipt', d.id) }, icon('file'), 'Receipt'),
+        fin && d.status === 'Unpaid' && d.phone && h('a', { class: 'btn ghost', href: remindLink(d), target: '_blank', rel: 'noopener' }, icon('phone'), 'Remind'),
+        fin && (d.status === 'Paid'
+          ? h('button', { type: 'button', class: 'btn ghost', onclick: () => act('dues.status', { id: d.id, status: 'Unpaid' }, 'Marked unpaid').catch(e => toast(msg(e))) }, 'Mark unpaid')
+          : [d.status === 'Verifying' && h('button', { type: 'button', class: 'btn ghost', onclick: () => act('dues.status', { id: d.id, status: 'Unpaid' }, 'Payment rejected').catch(e => toast(msg(e))) }, 'Not received'),
+             h('button', { type: 'button', class: 'btn', onclick: () => formSheet('Mark ' + dueLabel(d) + ' paid · Flat ' + d.flat + (d.batch ? ' (and the other months paid with it)' : ''),
+              [{ name: 'receipt', label: 'Receipt (optional, PDF or photo)', type: 'file' }], 'Mark as paid',
+              v => act('dues.status', { id: d.id, status: 'Paid', receipt: v.receipt }, 'Marked paid')) }, d.status === 'Verifying' ? 'Confirm paid' : 'Mark paid')]),
+        fin && d.status !== 'Paid' && h('button', { type: 'button', class: 'btn ghost', onclick: () => formSheet('Edit amount · Flat ' + d.flat,
+          [{ name: 'amount', label: dueLabel(d) + ' (₹)', type: 'number', required: true, min: 1, inputmode: 'decimal', value: String(Number(d.amount)) }],
+          'Save', v => act('dues.edit', { id: d.id, amount: v.amount }, 'Amount changed')) }, 'Edit amount'),
+        fin && delBtn('dues.delete', d.id, 'entry'))
+    ), ['wallet', fin ? 'Nothing here yet. Tap + to add maintenance or municipal tax.' : 'Nothing to pay right now']));
+    if (fin) out.push(fab('Add maintenance or municipal tax', financeAdd));
+    return out;
+  },
+
+  async chat() {
+    const rooms = await call('chat.rooms');
+    const latest = rooms.reduce((m, r) => r.lastTime > m ? r.lastTime : m, '');
+    if (latest) { S.chatLatest = latest > (S.chatLatest || '') ? latest : S.chatLatest; store.set('sa_cseen', S.chatLatest); updateChatDot(); }
+    const row = r => {
+      const unread = r.last && !r.last.mine && r.lastTime > (store.get(seenKey(r.room)) || '');
+      const prev = r.last ? (r.last.mine ? 'You: ' : r.room.startsWith('dm:') ? '' : r.last.fromName.split(' ')[0] + ': ') + (r.last.deleted ? 'Message deleted' : r.last.text || (r.last.file ? (r.last.file.mime.startsWith('image/') ? '📷 Photo' : '📎 ' + r.last.file.name) : '')) : r.sub;
+      return h('button', { type: 'button', class: 'item room' + (unread ? ' unread' : ''), onclick: () => openRoom(r) },
+        h('div', { class: 'circle ' + r.kind }, icon(r.kind === 'dm' ? 'user' : r.kind === 'society' ? 'users' : 'chat')),
+        h('div', { class: 'grow' }, h('h3', null, r.title), h('p', { class: 'meta prev' }, prev)),
+        h('div', { class: 'right' }, h('p', { class: 'meta' }, r.lastTime ? chatTime(r.lastTime) : ''), unread && h('span', { class: 'udot' })));
+    };
+    return [
+      pageHead('Chat', 'Society group, committee and private messages'),
+      h('div', { class: 'list' }, rooms.map(row)),
+      S.me.flat && fab('New private chat', newPrivateChat)
+    ];
+  },
+
+  async chatroom() {
+    const r = S.chatRoom;
+    if (!r) return VIEWS.chat();
+    const room = r.room;
+    let list = [], cursor = '';
+    try { const d = await call('chat.messages', { room, withChanges: true }); list = d.messages; cursor = d.now; }
+    catch (e) { if (e.message !== 'FORBIDDEN') throw e; }
+    const box = h('div', { class: 'msgs' });
+    const empty = emptyState('chat', r.kind === 'help' && !isStaff() ? 'Write to the committee. Only they can see it.' : 'No messages yet. Say hello!');
+    let lastId = list.length ? list[list.length - 1].id : '';
+    let replyTo = null;
+    const markSeen = () => { const t = list.length ? list[list.length - 1].time : ''; if (t) store.set(seenKey(room), t); };
+    const input = h('textarea', { rows: 1, maxlength: 1000, placeholder: 'Message', 'aria-label': 'Message' });
+    const replyBar = h('div', { class: 'replybar', hidden: true });
+    const showReply = () => {
+      if (!replyTo) { replyBar.hidden = true; replyBar.replaceChildren(); return; }
+      replyBar.replaceChildren(icon('reply'),
+        h('div', { class: 'grow' }, h('b', null, replyTo.mine ? 'You' : replyTo.fromName), h('span', null, msgPreview(replyTo))),
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Cancel reply', onclick: () => { replyTo = null; showReply(); } }, icon('x')));
+      replyBar.hidden = false;
+    };
+    const add = items => {
+      items = items.filter(m => !list.some(x => x.id === m.id));
+      if (!items.length) return;
+      empty.remove();
+      items.forEach(m => { list.push(m); box.appendChild(bubble(m, ctx)); });
+      lastId = items[items.length - 1].id; markSeen(); window.scrollTo(0, document.body.scrollHeight);
+    };
+    const ctx = {
+      room,
+      reply: m => { replyTo = m; showReply(); input.focus(); },
+      jump: id => { const el = document.getElementById('m-' + id); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1200); } },
+      update: m => { const i = list.findIndex(x => x.id === m.id); if (i < 0) return; list[i] = m; const old = document.getElementById('m-' + m.id); if (old) old.replaceWith(bubble(m, ctx)); },
+      added: m => add([m])
+    };
+    list.forEach(m => box.appendChild(bubble(m, ctx)));
+    markSeen();
+    input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
+    const send = h('button', { type: 'button', class: 'sendbtn', 'aria-label': 'Send' }, icon('send'));
+    let pending = null;
+    const chip = h('div', { class: 'attachchip', hidden: true });
+    const picker = h('input', { type: 'file', accept: CHAT_TYPES.join(',') + ',.docx,.xlsx,.pptx,.doc,.xls', style: 'display:none' });
+    const attach = h('button', { type: 'button', class: 'attachbtn', 'aria-label': 'Attach a photo or file', onclick: () => picker.click() }, icon('clip'));
+    const clearFile = () => { pending = null; chip.hidden = true; chip.replaceChildren(); picker.value = ''; };
+    picker.addEventListener('change', async () => {
+      const f = picker.files[0];
+      if (!f) return;
+      try {
+        pending = await chatReadFile(f);
+        chip.replaceChildren(
+          pending.mime.startsWith('image/') ? h('img', { src: 'data:' + pending.mime + ';base64,' + pending.data, alt: '' }) : icon('file'),
+          h('span', { class: 'fn' }, pending.name + ' · ' + fmtSize(pending.size)),
+          h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Remove attachment', onclick: clearFile }, icon('x')));
+        chip.hidden = false; input.focus();
+      } catch (e) { clearFile(); toast(msg(e)); }
+    });
+    send.addEventListener('click', async () => {
+      const text = input.value.trim();
+      if (!text && !pending) return;
+      send.disabled = true; attach.disabled = true;
+      if (pending) toast('Sending…');
+      try {
+        const body = { text };
+        if (pending) body.file = { name: pending.name, mime: pending.mime, data: pending.data };
+        if (replyTo) body.replyTo = replyTo.id;
+        const m = await call('chat.send', Object.assign(body, r.toFlat && !list.length ? { toFlat: r.toFlat } : { room }));
+        input.value = ''; input.style.height = 'auto'; clearFile(); replyTo = null; showReply();
+        add([m]);
+      } catch (e) { if (e.message !== 'AUTH') toast(msg(e)); }
+      finally { send.disabled = false; attach.disabled = false; input.focus(); }
+    });
+    stopChatPoll();
+    chatTimer = setInterval(async () => {
+      if (S.tab !== 'chatroom' || S.chatRoom !== r || document.hidden) return;
+      try {
+        const d = await call('chat.messages', { room, after: lastId, withChanges: true, since: cursor });
+        cursor = d.now || cursor;
+        add(d.messages);
+        d.changed.forEach(ctx.update);
+      } catch (e) {}
+    }, 4000);
+    setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 50);
+    return [
+      h('div', { class: 'roomhead' },
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Back', onclick: () => render('chat') }, icon('back')),
+        h('div', { class: 'grow' }, h('h2', null, r.title), h('p', { class: 'meta' }, r.sub || ''))),
+      box, !list.length && empty,
+      h('div', { class: 'composer' }, replyBar, chip, h('div', { class: 'crow' }, attach, input, send), picker)
+    ];
+  },
+
+  async more() {
+    return [
+      pageHead('More'),
+      h('div', { class: 'list' },
+        menuItem('clipboard', 'Complaints', () => render('complaints')),
+        menuItem('calendar', 'Events calendar', () => render('events')),
+        menuItem('phone', 'Emergency contacts', () => render('contacts')),
+        menuItem('file', 'Documents', () => render('docs')),
+        menuItem('users', 'Member directory', () => render('directory')),
+        isStaff() && menuItem('link', 'Login requests', () => render('requests')),
+        isAdmin() && menuItem('shield', 'Admin', () => render('admin'))),
+      S.me.realRole && S.me.realRole !== 'resident' && h('div', { class: 'list' },
+        menuItem('users', S.viewAs === 'owner' ? 'Switch back to ' + roleName(S.me.realRole) + ' view' : 'Switch to owner view (flat ' + (S.me.flat || '') + ')', switchView)),
+      h('div', { class: 'list' },
+        menuItem('user', 'My profile', () => render('profile')),
+        !IN_GAS && menuItem('link', 'Change society link', () => showSetup()),
+        menuItem('logout', 'Log out', logoutNow))
+    ];
+  },
+
+  async events() {
+    const list = await call('events.list');
+    const t = todayLocal();
+    const up = list.filter(e => e.date >= t);
+    const past = list.filter(e => e.date < t).reverse();
+    return [
+      pageHead('Events', 'What’s happening in the society'),
+      listOr(up, e => eventCard(e), ['calendar', 'No upcoming events']),
+      past.length && h('details', null, h('summary', null, 'Past events (' + past.length + ')'), past.map(e => eventCard(e))),
+      isStaff() && fab('Add event', () => formSheet('Add event', [
+        { name: 'title', label: 'Title', required: true, max: 100 },
+        { name: 'date', label: 'Date', type: 'date', required: true },
+        { name: 'time', label: 'Time', type: 'time' },
+        { name: 'venue', label: 'Venue', max: 100 },
+        { name: 'description', label: 'Details', type: 'textarea' }
+      ], 'Add event', v => act('events.save', v, 'Event added')))
+    ];
+  },
+
+  async contacts() {
+    const list = await call('contacts.list');
+    return [
+      pageHead('Emergency contacts', 'Tap the green button to call'),
+      listOr(list, c => h('div', { class: 'card' },
+        h('div', { class: 'row' },
+          h('div', { class: 'circle' }, icon('phone')),
+          h('div', { class: 'grow' }, h('h3', null, c.name), h('p', { class: 'meta' }, [c.service, c.hours].filter(Boolean).join(' · '))),
+          h('a', { class: 'callbtn', href: telHref(c.phone), 'aria-label': 'Call ' + c.name }, icon('phone'))),
+        isStaff() && h('div', { class: 'actions' }, delBtn('contacts.delete', c.id, 'contact'))
+      ), ['phone', 'No contacts added yet']),
+      isStaff() && fab('Add contact', () => formSheet('Add emergency contact', [
+        { name: 'name', label: 'Name', required: true, max: 100 },
+        { name: 'service', label: 'Service (e.g. Security, Plumber, Hospital)', required: true, max: 100 },
+        { name: 'phone', label: 'Phone', type: 'tel', required: true, max: 20 },
+        { name: 'hours', label: 'Available hours (optional)', max: 100 }
+      ], 'Add contact', v => act('contacts.save', v, 'Contact added')))
+    ];
+  },
+
+  async docs() {
+    const list = await call('docs.list');
+    const groups = {};
+    list.forEach(d => (groups[d.category] = groups[d.category] || []).push(d));
+    return [
+      pageHead('Documents', 'Bye-laws, minutes, audits and circulars'),
+      list.length ? Object.keys(groups).sort().map(cat => [
+        secHead(cat),
+        h('div', { class: 'list' }, groups[cat].map(d => h('div', { class: 'item' },
+          h('button', { type: 'button', class: 'tap', onclick: () => openFile('docs.download', d.id) },
+            h('div', { class: 'circle' }, icon('file')),
+            h('div', { class: 'grow' }, h('h3', null, d.title),
+              h('p', { class: 'meta' }, fmtD(d.uploadDate) + (d.visibility === 'Committee only' ? ' · Committee only' : '')))),
+          isStaff() && delBtn('docs.delete', d.id, 'document', true))))
+      ]) : emptyState('file', 'No documents uploaded yet'),
+      isStaff() && fab('Upload document', () => formSheet('Upload document', [
+        { name: 'title', label: 'Title', required: true, max: 100 },
+        { name: 'category', label: 'Category', type: 'select', options: S.enums.docCats },
+        { name: 'visibility', label: 'Who can see it', type: 'select', options: S.enums.docVisibility },
+        { name: 'file', label: 'File (PDF or image, max 5 MB)', type: 'file', required: true }
+      ], 'Upload', v => act('docs.upload', v, 'Uploaded')))
+    ];
+  },
+
+  async directory() {
+    const list = await call('directory');
+    const q = h('input', { type: 'search', placeholder: 'Search name, flat or vehicle' });
+    const box = h('div');
+    const draw = () => {
+      const s = q.value.trim().toLowerCase();
+      const hits = list.filter(p => !s || [p.name, p.flat, p.vehicles].join(' ').toLowerCase().includes(s));
+      box.replaceChildren(...(hits.length ? [h('div', { class: 'list' }, hits.map(p => h('div', { class: 'item' },
+        h('div', { class: 'circle' }, initials(p.name)),
+        h('div', { class: 'grow' }, h('h3', null, p.name),
+          h('p', { class: 'meta' }, ['Flat ' + (p.flat || '–'), p.residentType, p.role !== 'resident' && roleName(p.role), p.vehicles].filter(Boolean).join(' · '))),
+        p.phone && h('a', { class: 'callbtn', href: telHref(p.phone), 'aria-label': 'Call ' + p.name }, icon('phone')))))]
+        : [emptyState('search', 'No matches')]));
+    };
+    q.addEventListener('input', draw);
+    draw();
+    return [pageHead('Directory', list.length + ' members'), h('div', { class: 'search' }, icon('search'), q), box];
+  },
+
+  async profile() {
+    const d = await call('home');
+    const me = d.me; S.me = me;
+    return [
+      pageHead('My profile'),
+      h('div', { class: 'card row' },
+        h('div', { class: 'circle' }, initials(me.name)),
+        h('div', { class: 'grow' }, h('h3', null, me.name), h('p', { class: 'meta' }, me.email || me.phone),
+          h('p', { class: 'meta' }, [me.flat && 'Flat ' + me.flat, roleName(me.realRole || me.role)].filter(Boolean).join(' · ')))),
+      h('div', { class: 'card' }, form([
+        { name: 'phone', label: me.loginByPhone ? 'Mobile number (your login, ask the admin to change it)' : 'Phone', type: 'tel', value: me.phone, max: 20, readonly: me.loginByPhone },
+        { name: 'vehicles', label: 'Vehicle numbers', value: me.vehicles, max: 100 },
+        { name: 'showPhone', label: 'Show my phone number in the directory', type: 'checkbox', value: me.showPhone }
+      ], 'Save profile', v => act('profile.save', v, 'Profile saved'))),
+      h('p', { class: 'meta', style: 'padding:0 4px' }, 'To change your name or flat, contact the society admin.'),
+      h('button', { type: 'button', class: 'btn danger block', style: 'margin-top:16px', onclick: logoutNow }, icon('logout'), 'Log out')
+    ];
+  },
+
+  async requests() {
+    const list = await call('login.requests');
+    return [
+      pageHead('Login requests', 'Members waiting for a WhatsApp login link'),
+      listOr(list, r => h('div', { class: 'card' },
+        h('div', { class: 'row' },
+          h('div', { class: 'circle' }, initials(r.name)),
+          h('div', { class: 'grow' }, h('h3', null, r.name),
+            h('p', { class: 'meta' }, [r.flat && 'Flat ' + r.flat, 'asked at ' + String(r.time).slice(11)].filter(Boolean).join(' · ')))),
+        h('div', { class: 'actions' },
+          h('button', { type: 'button', class: 'btn', onclick: () => sendLink(r.key) }, icon('phone'), 'Send on WhatsApp'),
+          h('button', { type: 'button', class: 'btn ghost', onclick: () => act('login.dismiss', { key: r.key }, 'Dismissed').catch(e => toast(msg(e))) }, 'Dismiss'))
+      ), ['user', 'No one is waiting for a login link']),
+      h('p', { class: 'meta', style: 'padding:4px' }, 'A link can only be sent after the member requests it from their own phone. It goes only to the number registered for the flat, works once, and only on the phone that asked. Requests show here for 6 hours.')
+    ];
+  },
+
+  async admin() {
+    const [users, log, cfg] = await Promise.all([call('users.list'), call('audit.list'), call('settings.get')]);
+    const E = S.enums;
+    const fields = u => [
+      { name: 'name', label: 'Name', required: true, value: u.name, max: 100 },
+      { name: 'flat', label: 'Flat no.', value: u.flat, max: 20 },
+      { name: 'phone', label: 'Mobile number (for WhatsApp login)', type: 'tel', value: u.phone, max: 20, inputmode: 'numeric' },
+      { name: 'email', label: 'Email (optional, for email-code login)', type: 'email', value: u.email, max: 254 },
+      { name: 'role', label: 'Role', type: 'select', options: E.roles, value: u.role || 'resident' },
+      { name: 'residentType', label: 'Type', type: 'select', options: E.residentTypes, value: u.residentType || 'Owner' },
+      { name: 'vehicles', label: 'Vehicles', value: u.vehicles, max: 100 },
+      { name: 'showPhone', label: 'Show phone in directory', type: 'checkbox', value: u.showPhone },
+      { name: 'active', label: 'Active (can log in)', type: 'checkbox', value: u.active || 'yes' }
+    ];
+    const q = h('input', { type: 'search', placeholder: 'Search members' });
+    const box = h('div');
+    const draw = () => {
+      const s = q.value.trim().toLowerCase();
+      const hits = users.filter(u => !s || [u.name, u.flat, u.email, u.phone].join(' ').toLowerCase().includes(s));
+      box.replaceChildren(hits.length ? h('div', { class: 'list' }, hits.map(u =>
+        h('button', { type: 'button', class: 'item', onclick: () => openSheet('Edit member', h('div', null,
+            form(fields(u), 'Save changes', async v => { await act('users.save', Object.assign({ key: u.key }, v)); closeSheet(); }))) },
+          h('div', { class: 'circle' }, initials(u.name)),
+          h('div', { class: 'grow' }, h('h3', null, u.name + (u.flat ? ' · ' + u.flat : '')), h('p', { class: 'meta' }, [u.phone, u.email, roleName(u.role)].filter(Boolean).join(' · '))),
+          h('span', { class: 'chip ' + (u.active === 'yes' ? 'ok' : 'warn') }, u.active === 'yes' ? 'Active' : 'Disabled'))))
+        : emptyState('search', 'No matches'));
+    };
+    q.addEventListener('input', draw);
+    draw();
+    return [
+      pageHead('Admin', users.length + ' members'),
+      h('button', { type: 'button', class: 'btn ghost block', style: 'margin-bottom:12px', onclick: () => render('requests') }, icon('link'), 'Login requests'),
+      h('button', { type: 'button', class: 'btn ghost block', style: 'margin-bottom:12px', onclick: () => openFile('export.members') }, icon('download'), 'Export members (Excel / CSV)'),
+      h('div', { class: 'search' }, icon('search'), q), box,
+      secHead('Society settings'),
+      h('div', { class: 'card' }, form([
+        { name: 'societyName', label: 'Society name', required: true, value: cfg.societyName, max: 60 },
+        { name: 'apkVersion', label: 'Latest Android app version number (only when a new APK must be installed)', value: cfg.apkVersion, max: 6, inputmode: 'numeric' },
+        { name: 'apkUrl', label: 'Download link for that APK (https://…)', value: cfg.apkUrl, max: 400 }
+      ], 'Save settings', async v => { await call('settings.save', v); toast('Settings saved'); start(); })),
+      h('p', { class: 'meta', style: 'padding:0 4px 8px' }, 'UPI and bank details are set by the treasurer (or you) on the Dues screen.'),
+      secHead('Recent activity'),
+      h('div', { class: 'list' }, log.length ? log.slice(0, 60).map(a =>
+        h('div', { class: 'log' }, [a.time, a.email, a.action, a.details].filter(Boolean).join(' · '))) : h('div', { class: 'log' }, 'No activity yet')),
+      fab('Add member', () => formSheet('Add member', fields({}), 'Add member', v => act('users.save', v, 'Member added')))
+    ];
+  }
+};
+
+async function logoutNow() {
+  if (!(await confirmSheet('Log out of ' + S.society + '?', 'Log out'))) return;
+  try { await run('logout', S.token); } catch (e) {}
+  endSession(); showLogin('You have logged out.');
+}
+
+/* ---------- Android app updates ---------- */
+const HAS_BRIDGE = !IN_GAS && !!window.AndroidBridge;
+function whenNoSheet(fn, tries) {
+  tries = tries || 0;
+  if (!sheetEl) return fn();
+  if (tries < 60) setTimeout(() => whenNoSheet(fn, tries + 1), 3000);
+}
+/** Checks the server for newer app screens (and a newer APK), and offers to update. */
+async function checkAppUpdate() {
+  if (!HAS_BRIDGE || !AndroidBridge.saveUi) return;
+  try {
+    const r = await run('uiUpdate', store.get('sa_uiv') || '');
+    if (r.html) {
+      const theirs = (/const UI_BUILD = '([^']*)'/.exec(r.html) || [])[1];
+      if (theirs === UI_BUILD) store.set('sa_uiv', r.v);
+      else if (theirs && AndroidBridge.saveUi(r.html)) {
+        store.set('sa_uiv', r.v);
+        whenNoSheet(() => openSheet('Update ready', h('div', null,
+          h('p', { class: 'body' }, 'A new version of the ' + (S.society || 'society') + ' app is ready. It takes a second.'),
+          h('div', { class: 'actions' },
+            h('button', { type: 'button', class: 'btn', onclick: () => { closeSheet(); AndroidBridge.reloadUi(); } }, 'Update now'),
+            h('button', { type: 'button', class: 'btn ghost', onclick: () => { closeSheet(); toast('It will update next time you open the app'); } }, 'Later')))));
+      }
+    }
+    const cur = AndroidBridge.appVersion ? Number(AndroidBridge.appVersion()) : 0;
+    if (r.apk && r.apk.url && r.apk.version > cur && store.get('sa_apkask') !== String(r.apk.version)) {
+      whenNoSheet(() => openSheet('New app version', h('div', null,
+        h('p', { class: 'body' }, 'Please install the new version of the app. Your login stays.'),
+        h('div', { class: 'actions' },
+          h('a', { class: 'btn', href: r.apk.url, target: '_blank', rel: 'noopener', onclick: () => closeSheet() }, icon('download'), 'Download'),
+          h('button', { type: 'button', class: 'btn ghost', onclick: () => { store.set('sa_apkask', String(r.apk.version)); closeSheet(); } }, 'Later')))));
+    }
+  } catch (e) {}
+}
+
+/** Android app: a tapped notification opens this tab. */
+window.appOpen = function (tab) {
+  if (!['notices', 'dues', 'home', 'chat'].includes(tab)) return;
+  if (S.me) render(tab); else S.openTab = tab;
+};
+
+/** Android app hands over a login link token here. */
+window.appLogin = function (t) {
+  t = String(t || '');
+  if (/^[a-f0-9]{64}$/.test(t)) { S.linkToken = t; closeSheet(); start(); }
+};
+
+function boot() {
+  if (IN_GAS && google.script.url) {
+    google.script.url.getLocation(loc => {
+      const t = loc && loc.parameter && loc.parameter.login;
+      if (t && /^[a-f0-9]{64}$/.test(t)) S.linkToken = t;
+      start();
+    });
+  } else {
+    try {
+      const t = new URLSearchParams(location.search).get('login');
+      if (t && /^[a-f0-9]{64}$/.test(t)) { S.linkToken = t; history.replaceState(null, '', location.pathname); }
+    } catch (e) {}
+    start();
+  }
+}
+boot();
+</script>
+</body>
+</html>
